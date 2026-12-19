@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduBrisk Sales</title>
+<meta name="claude:search" content="A sales pipeline tracker for prospect schools. Users follow up on today's schools, drag school cards across stages from New to Won, log calls, emails and demos, and see a dashboard with a target ring and funnel by region, owner, source and campaign. Warm stone and white workspace with a dark sidebar, like a polished CRM or Kanban sales board.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ecebe6;--panel:#ffffff;--panel2:#f6f5f1;--line:#e3e0d8;--line2:#d4d0c5;--text:#17140f;--muted:#6e675c;--faint:#a39c90;--accent:#c8371e;--accent2:#e8553a;--accentSoft:#c8371e14;--side:#17140f;--sideText:#f3efe7;--sideMuted:#9b9387;--good:#1f9d62;--warn:#d98a1c;--bad:#c8371e;--shadow:0 1px 2px rgba(23,20,15,.06),0 6px 20px rgba(23,20,15,.06);--shadowHi:0 2px 4px rgba(23,20,15,.08),0 16px 40px rgba(23,20,15,.14);--r:14px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171513;--panel:#211e1b;--panel2:#2a2622;--line:#332e29;--line2:#433d36;--text:#f3efe7;--muted:#a89f92;--faint:#7a7166;--accentSoft:#e8553a22;--side:#0f0e0c;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--shadowHi:0 4px 10px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;width:100%;font-size:15px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accentSoft)}
+textarea{min-height:72px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--accent)}
+label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:14px;transition:all .15s}
+.btn:hover{border-color:var(--text)}
+.btn svg{width:16px;height:16px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent2);border-color:var(--accent2)}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--panel2)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hide{display:none!important}
+.muted{color:var(--muted)}.faint{color:var(--faint)}.right{text-align:right}.nowrap{white-space:nowrap}
+.overdue{color:var(--bad);font-weight:700}.due{color:var(--warn);font-weight:700}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--sideText);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 14px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#f08a4b,#c8371e);display:grid;place-items:center;box-shadow:0 6px 16px rgba(200,55,30,.35)}
+.brand .mark svg{width:20px;height:20px;color:#fff}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand span{font-size:12px;color:var(--sideMuted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--sideMuted);text-decoration:none;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
+.nav a svg{width:19px;height:19px;flex:none}
+.nav a:hover{background:#ffffff0f;color:var(--sideText)}
+.nav a.on{background:#ffffff14;color:#fff;font-weight:600}
+.nav a.on svg{color:#f08a4b}
+.nav a .count{margin-left:auto;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.nav .sep{height:1px;background:#ffffff14;margin:12px 8px}
+.side .foot{margin-top:auto;border-top:1px solid #ffffff14;padding-top:14px}
+.who{display:flex;align-items:center;gap:10px;padding:4px 6px 12px}
+.who b{display:block;font-size:14px;font-weight:600}.who span{font-size:12px;color:var(--sideMuted)}
+.side .tools{display:flex;gap:6px}
+.side .tools button{flex:1;background:#ffffff0d;border:1px solid #ffffff1a;color:var(--sideText);border-radius:9px;padding:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.side .tools button:hover{background:#ffffff1a}
+.side .tools svg{width:16px;height:16px}
+.pv{background:linear-gradient(90deg,#f3d9a4,#f0c98a);color:#3b2a0c;font-size:13.5px}
+.pv .in{display:flex;align-items:center;gap:12px;padding:8px 28px;flex-wrap:wrap}
+.pv b{font-weight:700}.pv select{width:auto;padding:5px 9px;border-color:#c9a86a;background:#fff8ea;color:#3b2a0c;font-size:13.5px}
+main{padding:28px 34px 60px;max-width:1480px;width:100%}
+.ph{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.ph .t{flex:1}
+.ph h1{font-size:34px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.ph p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none}
+.av.sm{width:22px;height:22px;font-size:10px}
+.av.none{background:var(--panel2);color:var(--faint);border:1px dashed var(--line2)}
+.who .av{width:36px;height:36px;font-size:13px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--side);color:var(--sideText);padding:11px 20px;border-radius:12px;z-index:90;box-shadow:var(--shadowHi);font-weight:500;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}
+.center{min-height:80vh;display:grid;place-items:center;text-align:center;padding:20px}
+@media (max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:40;flex-direction:row;padding:6px 8px;border-top:1px solid #ffffff14}
+ .brand,.side .foot,.nav .sep,.nav a .count{display:none}
+ .nav{flex-direction:row;justify-content:space-around;width:100%;overflow-x:auto}
+ .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px;min-width:58px;align-items:center}
+ main{padding:18px 16px 96px}
+ .ph h1{font-size:28px}
+ .pv .in{padding:8px 16px}
+ .mtools{display:flex!important}
+}
+.mtools{display:none;gap:6px}
+</style>
+<div id="pv"></div>
+<div class="shell hide" id="shell">
+ <aside class="side">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></div><div><b>Sales</b><span>EduBrisk Suite</span></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="foot"><div class="who" id="who"></div><div class="tools"><button id="themeBtn" title="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Theme</button><button id="outBtn" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div></div>
+ </aside>
+ <main id="app"></main>
+</div>
+<div id="boot" class="center"><div class="muted">Loading…</div></div>
+<div id="modalRoot"></div>
+
+<style>
+/* cards, stats, lists */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 svg,.colhead svg{width:18px;height:18px;color:var(--accent);flex:none}
+.card h2 .n{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600;background:var(--panel2);border-radius:999px;padding:1px 9px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:var(--c-bg);color:var(--c)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tchip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600}
+.tchip svg{width:14px;height:14px}
+.tchip.hot{color:#c8371e}.tchip.warm{color:#d98a1c}.tchip.cold{color:#3b6fd8}
+.date{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:8px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.date svg{width:13px;height:13px}
+.date.late{background:#c8371e17;color:var(--bad)}.date.now{background:#d98a1c1c;color:#b06d0c}
+:root[data-theme=dark] .date.now{color:#f0b45a}
+.tag{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;background:var(--panel2);color:var(--muted);margin:2px 3px 2px 0;font-weight:500}
+.info{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:2px}
+.info i{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;font-style:normal}
+.info i svg{width:12px;height:12px}
+.info i.y{background:#1f9d621f;color:var(--good)}.info i.n{background:#c8371e17;color:var(--bad)}
+.info b{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}.info b.ok{color:var(--good)}
+.gapbar{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}
+.gapbar button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--text)}
+.gapbar button b{background:var(--panel2);border-radius:999px;padding:0 8px;font-size:12.5px}
+.gapbar button.on{border-color:var(--accent);background:var(--accentSoft);color:var(--accent)}
+.gapbar button svg{width:15px;height:15px}
+.miss{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.miss span{font-size:12.5px;font-weight:600;color:var(--bad);background:#c8371e14;border-radius:7px;padding:2px 8px}
+.miss span.ok{color:var(--good);background:#1f9d621c}
+.fit{display:inline-flex;gap:3px}.fit i{width:8px;height:8px;border-radius:50%;background:var(--line2)}.fit i.on{background:var(--good)}
+.empty{color:var(--faint);padding:22px 4px;text-align:center;font-size:14px}
+.empty svg{display:block;margin:0 auto 6px;width:26px;height:26px;opacity:.6}
+</style>
+
+<style>
+/* today */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:18px;align-items:start}
+.focus{background:var(--side);color:var(--sideText);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden;box-shadow:var(--shadowHi)}
+.focus::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#e8553a55,transparent 70%)}
+:root[data-theme=dark] .focus{background:linear-gradient(150deg,#2b1c16,#1c1714);border:1px solid #3a2a22}
+.focus .k{font-size:14px;color:var(--sideMuted);font-weight:500}
+.focus .big{font-size:64px;font-weight:800;line-height:1;margin:10px 0 6px;letter-spacing:-.03em}
+.focus .big small{font-size:18px;font-weight:600;color:var(--sideMuted);letter-spacing:0;margin-left:6px}
+.focus .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.focus .chip{background:#ffffff12;border:1px solid #ffffff1f;border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
+.focus .chip b{font-size:18px;display:block;font-weight:700}
+.focus .chip.red b{color:#ff8b74}
+.next{display:flex;flex-direction:column}
+.next .up{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.next .up:last-child{border-bottom:0}
+.agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ag{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+.ag:last-child{border-bottom:0}
+.ag .body{flex:1;min-width:0}
+.ag .nm{font-weight:700;cursor:pointer;display:block;line-height:1.3}
+.ag .nm:hover{color:var(--accent)}
+.ag .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.ag .act{font-size:13.5px;margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ag .lg{border:1px solid var(--line2);background:var(--panel);border-radius:9px;padding:6px 8px;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.ag .lg:hover{color:var(--accent);border-color:var(--accent)}
+.ag .lg svg{width:16px;height:16px}
+.colhead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:4px}
+.colhead .dot{width:9px;height:9px;border-radius:50%}
+@media (max-width:1100px){.agenda{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.next .up{flex-wrap:wrap}.ph .t{flex:1 1 100%}.hero,.agenda,.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.focus .big{font-size:52px}}
+</style>
+
+<style>
+/* filters, board, table */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow)}
+.search{position:relative;flex:1 1 240px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--faint)}
+.search input{padding-left:36px;border-color:transparent;background:var(--panel2)}
+.filters select{width:auto;max-width:180px;flex:0 1 auto;padding:8px 30px 8px 11px;border-color:var(--line);background:var(--panel2);font-size:14px}
+.filters select.set{border-color:var(--accent);background:var(--accentSoft);color:var(--accent);font-weight:600}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:color-mix(in srgb,var(--panel2) 70%,var(--bg));border:1px solid var(--line);border-radius:16px;padding:12px;min-height:420px;scroll-snap-align:start;transition:background .15s,border-color .15s}
+.col.drop{border-color:var(--accent);background:var(--accentSoft)}
+.col .hd{display:flex;align-items:center;gap:8px;padding:2px 4px 4px}
+.col .hd b{font-size:14.5px}
+.col .hd .ct{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--panel);border-radius:999px;padding:1px 9px;border:1px solid var(--line)}
+.col .sum{font-size:12.5px;color:var(--muted);padding:0 4px 10px;min-height:22px}
+.col .bar{height:3px;border-radius:3px;margin:0 4px 12px}
+.kc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+.kc:hover{transform:translateY(-2px);box-shadow:var(--shadowHi);border-color:var(--line2)}
+.kc[draggable=true]{cursor:grab}
+.kc .t{font-weight:700;font-size:14.5px;line-height:1.3;display:flex;gap:6px;align-items:flex-start}
+.kc .t span{flex:1}.kc .t .tchip{flex:none;font-size:12px}
+.kc .m{font-size:12.5px;color:var(--muted);margin-top:3px}
+.kc .na{font-size:13px;margin-top:10px;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.kc .na span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kc .ft{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.kc .ft .v{margin-left:auto;font-weight:700;color:var(--text)}
+.more{width:100%;justify-content:center}
+.exits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.exit{border:1.5px dashed var(--line2);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;background:transparent;transition:all .15s}
+.exit:hover,.exit.drop{border-color:var(--accent);background:var(--accentSoft)}
+.exit b{font-size:22px;font-weight:800;margin-left:auto}
+.exit small{display:block;color:var(--muted);font-size:12.5px}
+.tablewrap{overflow:auto;max-height:72vh;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel);z-index:1}
+tbody tr{cursor:pointer;transition:background .1s}tbody tr:hover{background:var(--panel2)}
+tbody tr:last-child td{border-bottom:0}
+td .s2{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.ownr{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pager{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px}
+@media (max-width:900px){.exits{grid-template-columns:1fr}.filters select{max-width:none;flex:1 1 140px}}
+</style>
+
+<style>
+/* dashboard */
+.kpis{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.kpi{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadowHi)}
+.kpi .l{font-size:13px;color:var(--muted);font-weight:500}
+.kpi .v{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:8px}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.ring{display:flex;align-items:center;gap:18px;background:var(--side);color:var(--sideText);border:0}
+.ring .l,.ring .s{color:var(--sideMuted)}
+.ring svg{width:104px;height:104px;flex:none}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.fn{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;align-items:center;gap:12px;cursor:pointer}
+.fn .tr{display:flex;justify-content:center}
+.fn .b{height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;min-width:34px;transition:filter .15s}
+.fn:hover .b{filter:brightness(1.08)}
+.fn .nm{font-weight:600;font-size:14px}
+.fn .cv{font-size:12.5px;color:var(--muted);text-align:right}
+.hbars .row{display:grid;grid-template-columns:130px minmax(0,1fr) 40px;gap:12px;align-items:center;margin:9px 0;cursor:pointer;font-size:14px}
+.hbars .trk{background:var(--panel2);border-radius:7px;height:12px;overflow:hidden}
+.hbars .fill{height:100%;border-radius:7px;background:var(--accent)}
+.hbars .row:hover .fill{filter:brightness(1.1)}
+.heat td.c{text-align:center;cursor:pointer;font-weight:700;border-radius:8px}
+.heat td.c.z{color:var(--faint);font-weight:400}
+@media (max-width:1100px){.dash3{grid-template-columns:1fr!important}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .ring{grid-column:1/-1}}
+</style>
+
+<style>
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(15,13,11,.45);backdrop-filter:blur(2px);z-index:60;display:flex;justify-content:flex-end;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.drawer{background:var(--bg);width:min(1060px,100%);height:100%;overflow:auto;box-shadow:var(--shadowHi);display:flex;flex-direction:column;animation:slide .25s ease}
+@keyframes slide{from{transform:translateX(40px);opacity:.6}}
+.overlay.mid{justify-content:center;align-items:flex-start;padding:60px 16px}
+.dialog{background:var(--panel);width:min(520px,100%);border-radius:18px;box-shadow:var(--shadowHi);animation:up2 .2s ease}
+@keyframes up2{from{transform:translateY(12px);opacity:0}}
+.dhead{padding:22px 28px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.dhead .row{display:flex;gap:12px;align-items:flex-start}
+.dhead h2{font-size:26px;margin:0;font-weight:800;letter-spacing:-.015em;flex:1;line-height:1.15}
+.dhead .meta{color:var(--muted);font-size:14px;margin-top:4px}
+.x{border:0;background:var(--panel2);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--muted);flex:none}
+.x:hover{color:var(--text)}.x svg{width:18px;height:18px}
+.stepper{display:flex;gap:4px;margin-top:16px;flex-wrap:wrap}
+.stepper button{flex:1;min-width:92px;border:0;background:var(--panel2);color:var(--muted);font-size:12.5px;font-weight:600;padding:8px 6px;cursor:pointer;position:relative;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,9px 50%);transition:all .15s}
+.stepper button:first-child{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%);border-radius:8px 0 0 8px}
+.stepper button.done{background:color-mix(in srgb,var(--c) 22%,var(--panel2));color:var(--text)}
+.stepper button.cur{background:var(--c);color:#fff}
+.stepper button:disabled{cursor:default}
+.stepper .ex{flex:0 0 auto;min-width:0;clip-path:none;border-radius:8px;padding:8px 11px;margin-left:4px}
+.stepper .ex.cur{background:var(--c);color:#fff}
+.dbody{padding:22px 28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;flex:1}
+.dfoot{display:flex;gap:10px;justify-content:flex-end;padding:14px 28px;border-top:1px solid var(--line);background:var(--panel);position:sticky;bottom:0;flex-wrap:wrap}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.sec h3{font-size:14px;margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec h3 svg{width:17px;height:17px;color:var(--accent)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+.fields .w2{grid-column:span 2}.fields .w3{grid-column:1/-1}
+.req::after{content:" *";color:var(--bad)}
+.err{color:var(--bad);font-size:13.5px;margin-top:10px;font-weight:600}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.checks label{display:inline-flex;gap:7px;align-items:center;margin:0;color:var(--text);font-size:13.5px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;cursor:pointer;transition:all .15s;font-weight:500}
+.checks label:has(input:checked){border-color:var(--accent);background:var(--accentSoft);color:var(--accent);font-weight:600}
+.checks input{position:absolute;opacity:0;pointer-events:none}
+.contact{display:grid;grid-template-columns:1.2fr 1fr 1.3fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.contact .mn{font-size:12.5px;color:var(--muted);display:flex;gap:5px;align-items:center;margin:0}
+.timeline{position:relative}
+.ev{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding-bottom:16px;position:relative}
+.ev::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
+.ev:last-child::before{display:none}
+.ev .ic{width:34px;height:34px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;color:var(--accent)}
+.ev .ic svg{width:17px;height:17px}
+.ev .h{font-size:12.5px;color:var(--muted)}
+.ev .h b{color:var(--text);font-weight:600}
+.ev .tx{font-size:14px;margin-top:2px}
+@media (max-width:900px){.dbody{grid-template-columns:1fr;padding:16px}.dhead{padding:16px}.fields{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.dfoot{padding:12px 16px}}
+</style>
+
+<script type="module">
+/* ============================================================
+   EduBrisk Sales – single-file app (GitHub Pages + Firebase)
+   Fill FIREBASE_CONFIG below with the web config of the new
+   Firebase project. While apiKey is empty the app runs in
+   PREVIEW mode with sample data held in memory only.
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBDNQzW3LOUpTkSsqE5i2980FoUZ4xZNOk",
+  authDomain: "salecrm-2b8de.firebaseapp.com",
+  projectId: "salecrm-2b8de",
+  storageBucket: "salecrm-2b8de.firebasestorage.app",
+  messagingSenderId: "722851573147",
+  appId: "1:722851573147:web:687825fc690d9992fec53e"
+};
+const BOOTSTRAP_ADMINS = ["alvin.j@edubrisk.com", "arwa.f@edubrisk.com"];
+const STAFF_DOMAIN = "@edubrisk.com";
+const PREVIEW = !FIREBASE_CONFIG.apiKey;
+const FB_VER = "10.12.2";
+
+/* ---------- fixed vocabulary ---------- */
+const MAIN = ["New", "Replied", "Demo done", "Proposal sent", "Negotiating", "Won"];
+const EXITS = ["Re-engage later", "Not a fit", "Lost"];
+const STAGES = [...MAIN, ...EXITS];
+const ACTIVE = ["Replied", "Demo done", "Proposal sent", "Negotiating"];
+const OLD_LABEL = {"New":"Lead","Replied":"Lead (in talks)","Demo done":"Qualified Lead","Proposal sent":"MQL","Negotiating":"SQL","Won":"Deal / Converted","Re-engage later":"–","Not a fit":"Unqualified","Lost":"Lost"};
+const ROLES = {admin:"Admin", member:"Sales member", enabler:"Enabler", viewer:"Viewer"};
+const DEFAULT_LISTS = {
+  target: 100,
+  regions: ["Kerala", "Chennai", "Bangalore–Hosur", "Delhi NCR", "GCC", "Other"],
+  boards: ["CBSE", "ICSE/ISC", "IB", "State", "Multiple"],
+  feeBands: ["Below ₹40k", "₹40k–60k", "₹60k–1L", "Above ₹1L"],
+  sources: ["Campaign", "CEO outreach", "Referral", "Enabler", "Inbound", "Cold call", "LinkedIn", "Employee", "Event", "Sahodaya", "Other"],
+  enablers: ["InspirIT", "Shajan", "BNI", "Sunil", "Think Path"],
+  products: ["EduBrisk Platform", "IASPIRE Series", "TeachScope360", "HPC / Belong360"],
+  activityTypes: ["Email", "Call", "WhatsApp", "Visit", "Demo", "Workshop", "Proposal", "Meeting", "Note"],
+  outcomes: ["Interested", "Not now", "Not interested", "No answer", "Wrong contact", "Bounced", "Done"],
+  lostReasons: ["Price", "Chose a competitor", "Timing / renewing current vendor", "No budget", "Management said no", "No response after follow-ups", "Other"],
+  designations: ["Principal", "Vice Principal", "Director", "Correspondent", "Manager", "Academic Coordinator", "HoD", "Other"]
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => dstr(new Date());
+const addDays = (s, n) => { const d = s ? new Date(s + "T00:00:00") : new Date(); d.setDate(d.getDate() + n); return dstr(d); };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fdate = s => s ? `${Number(s.slice(8, 10))} ${MONTHS[Number(s.slice(5, 7)) - 1]}${s.slice(0, 4) !== today().slice(0, 4) ? " " + s.slice(0, 4) : ""}` : "";
+const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const money = n => n ? "₹" + Number(n).toLocaleString("en-IN") : "";
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+
+/* ---------- state ---------- */
+const S = {
+  me: null, team: [], schools: [], acts: [], lists: structuredClone(DEFAULT_LISTS),
+  view: null, f: {}, page: 0, todayAll: false, boardF: {}
+};
+const nameOf = e => (S.team.find(t => t.email === e) || {}).name || (e ? e.split("@")[0] : "");
+const role = () => S.me?.role;
+const isAdmin = () => role() === "admin";
+const isMember = () => role() === "member";
+const isEnabler = () => role() === "enabler";
+const isViewer = () => role() === "viewer";
+const canAdd = () => isAdmin() || isMember() || isEnabler();
+const canEdit = s => isAdmin() || (isMember() && (s.ownerId === S.me.email || s.createdBy === S.me.email || !s.ownerId)) || (isEnabler() && s.enabler === S.me.enabler);
+const canLog = s => isAdmin() || isMember() || (isEnabler() && s.enabler === S.me.enabler);
+const visible = () => isEnabler() ? S.schools.filter(s => s.enabler === S.me.enabler) : S.schools;
+const fitScore = s => (s.fitFees ? 1 : 0) + (s.fitInfra ? 1 : 0) + (s.fitAccess ? 1 : 0);
+const isOverdue = s => ACTIVE.includes(s.stage) && s.nextDate && s.nextDate < today();
+const reengageDue = s => s.stage === "Re-engage later" && s.reengageDate && s.reengageDate <= today();
+
+/* what a stage needs before a school can sit in it */
+function needs(stage, d) {
+  const m = [];
+  if (ACTIVE.includes(stage)) { if (!d.nextAction) m.push("next action"); if (!d.nextDate) m.push("next action date"); }
+  if (stage === "Re-engage later" && !d.reengageDate) m.push("re-engage date");
+  if (stage === "Lost" && !d.lostReason) m.push("lost reason");
+  if (stage === "Won" && !(d.products || []).length) m.push("products signed");
+  return m;
+}
+
+/* ============================================================
+   DATA LAYER – same calls for preview (memory) and Firebase
+   ============================================================ */
+const DB = { fb: null };
+
+function emitChange() { render(); }
+
+/* ---------- preview ---------- */
+function previewData() {
+  const T = today();
+  const team = [
+    {email:"alvin.j@edubrisk.com", name:"Alvin Jose", role:"admin", region:"Kerala", active:true},
+    {email:"arwa.f@edubrisk.com", name:"Arwa Feroze", role:"admin", region:"Chennai", active:true},
+    {email:"saiju@edubrisk.com", name:"Saiju Aravind", role:"admin", region:"", active:true},
+    {email:"rini@edubrisk.com", name:"Rini Thomas", role:"member", region:"Kerala", active:true},
+    {email:"riaz@inspirit.example", name:"Riaz (InspirIT)", role:"enabler", enabler:"InspirIT", active:true},
+    {email:"swapna@edubrisk.com", name:"Swapna C", role:"viewer", active:true}
+  ];
+  const mk = (o) => ({ id: uid(), state:"", district:"", region:"", board:"CBSE", group:"", website:"", yearEst:"", highestGrade:"12", students:"", feeBand:"", lms:"", fitFees:false, fitInfra:false, fitAccess:false, stage:"New", temperature:"", ownerId:"", source:"Campaign", sourceDetail:"Dec 2026 bulk", enabler:"", products:[], nextAction:"", nextDate:"", reengageDate:"", lostReason:"", proposalValue:"", notes:"", contacts:[], createdBy:"alvin.j@edubrisk.com", createdAt:addDays(T,-10), updatedAt:addDays(T,-2), stageAt:addDays(T,-2), ...o });
+  const S1 = [
+    mk({name:"Greenfield Public School", state:"Kerala", district:"Ernakulam", region:"Kerala", students:"1800", feeBand:"₹60k–1L", fitFees:true, fitInfra:true, fitAccess:true, stage:"Demo done", temperature:"Hot", ownerId:"rini@edubrisk.com", products:["EduBrisk Platform","IASPIRE Series"], nextAction:"Send proposal", nextDate:addDays(T,1), group:"Greenfield Educational Trust", contacts:[{name:"Dr Meera Nair", designation:"Principal", email:"principal@greenfield.example", phone:"", main:true}]}),
+    mk({name:"Silver Oak International School", state:"Kerala", district:"Thiruvananthapuram", region:"Kerala", students:"1400", feeBand:"Above ₹1L", fitFees:true, fitInfra:true, stage:"Replied", temperature:"Warm", ownerId:"rini@edubrisk.com", nextAction:"Book demo via booking page", nextDate:addDays(T,-2)}),
+    mk({name:"Riverside Vidyalaya", state:"Kerala", district:"Kottayam", region:"Kerala", students:"900", feeBand:"₹40k–60k", stage:"Replied", temperature:"Warm", ownerId:"alvin.j@edubrisk.com", nextAction:"Call principal", nextDate:T}),
+    mk({name:"Lakeview Central School", state:"Kerala", district:"Kozhikode", region:"Kerala", students:"1100", feeBand:"₹60k–1L", fitFees:true, stage:"Proposal sent", temperature:"Warm", ownerId:"alvin.j@edubrisk.com", products:["EduBrisk Platform"], proposalValue:"650000", nextAction:"Chase decision", nextDate:addDays(T,3), source:"CEO outreach", sourceDetail:"CEO Dec 2026"}),
+    mk({name:"Hillcrest Senior Secondary", state:"Kerala", district:"Thrissur", region:"Kerala", students:"2100", feeBand:"Above ₹1L", fitFees:true, fitInfra:true, fitAccess:true, stage:"Negotiating", temperature:"Hot", ownerId:"alvin.j@edubrisk.com", products:["EduBrisk Platform","IASPIRE Series","TeachScope360"], proposalValue:"1200000", nextAction:"Final meeting with Saiju sir", nextDate:addDays(T,5), source:"Referral", sourceDetail:"Referred by a partner principal"}),
+    mk({name:"Sunrise English School", state:"Tamil Nadu", district:"Chennai", region:"Chennai", students:"1600", feeBand:"₹60k–1L", fitFees:true, fitInfra:true, stage:"Demo done", temperature:"Warm", ownerId:"arwa.f@edubrisk.com", products:["HPC / Belong360"], nextAction:"Send HPC proposal", nextDate:addDays(T,-1), source:"CEO outreach", sourceDetail:"CEO Dec 2026"}),
+    mk({name:"Bayside Matric & CBSE School", state:"Tamil Nadu", district:"Chennai", region:"Chennai", students:"1300", feeBand:"₹40k–60k", stage:"Replied", temperature:"Cold", ownerId:"arwa.f@edubrisk.com", nextAction:"Send brochure again", nextDate:addDays(T,2)}),
+    mk({name:"Temple City Public School", state:"Andhra Pradesh", district:"Tirupati", region:"Chennai", students:"950", feeBand:"₹40k–60k", stage:"Won", temperature:"Hot", ownerId:"arwa.f@edubrisk.com", products:["EduBrisk Platform"], proposalValue:"480000", source:"Referral", sourceDetail:"Referral"}),
+    mk({name:"Garden City Academy", state:"Karnataka", district:"Bengaluru", region:"Bangalore–Hosur", students:"2400", feeBand:"Above ₹1L", fitFees:true, fitInfra:true, stage:"Proposal sent", temperature:"Hot", ownerId:"alvin.j@edubrisk.com", products:["IASPIRE Series","TeachScope360"], proposalValue:"900000", nextAction:"Revise price for 2 campuses", nextDate:T, group:"Garden City Group (3 schools)"}),
+    mk({name:"Hosur Valley School", state:"Tamil Nadu", district:"Hosur", region:"Bangalore–Hosur", students:"800", stage:"Re-engage later", reengageDate:addDays(T,-1), ownerId:"alvin.j@edubrisk.com", notes:"Renewing current LMS in March; call again"}),
+    mk({name:"Capital Heights School", state:"Delhi", district:"New Delhi", region:"Delhi NCR", students:"3000", feeBand:"Above ₹1L", stage:"New"}),
+    mk({name:"Coastal Residential School", state:"Kerala", district:"Kozhikode", region:"Kerala", stage:"Lost", lostReason:"Chose a competitor", ownerId:"rini@edubrisk.com"}),
+    mk({name:"Valley Model School", state:"Kerala", district:"Idukki", region:"Kerala", stage:"Not a fit", notes:"State board; fees below ₹30k"}),
+    mk({name:"Palm Grove Public School", state:"Kerala", district:"Thrissur", region:"Kerala", students:"1000", stage:"Demo done", temperature:"Warm", ownerId:"riaz@inspirit.example", enabler:"InspirIT", source:"Enabler", sourceDetail:"InspirIT", createdBy:"riaz@inspirit.example", nextAction:"Teacher workshop", nextDate:addDays(T,4)}),
+    mk({name:"Malabar Heritage School", state:"Kerala", district:"Malappuram", region:"Kerala", stage:"Replied", ownerId:"riaz@inspirit.example", enabler:"InspirIT", source:"Enabler", sourceDetail:"InspirIT", createdBy:"riaz@inspirit.example", nextAction:"Visit with Riaz", nextDate:addDays(T,-3)}),
+    mk({name:"Inbound: Maple Leaf School", state:"Karnataka", district:"Bengaluru", region:"Bangalore–Hosur", stage:"Replied", source:"Inbound", sourceDetail:"Website form", ownerId:"rini@edubrisk.com", nextAction:"Call back about IASPIRE", nextDate:T, temperature:"Warm"})
+  ];
+  const C = (i, name, des, email, phone, web) => { S1[i].contacts = [{name, designation:des, email, phone, main:true}]; if (web) S1[i].website = web; };
+  S1[0].contacts[0].phone = "+91 98470 00001"; S1[0].website = "https://greenfield.example";
+  C(1, "Mrs Anitha Pillai", "Principal", "principal@silveroak.example", "+91 94470 00002", "https://silveroak.example");
+  C(3, "Mr Joseph Mathew", "Principal", "", "+91 94950 00003");
+  C(4, "Dr Rekha Menon", "Director", "director@hillcrest.example", "+91 98950 00004", "https://hillcrest.example");
+  C(5, "Mrs Lakshmi Rao", "Principal", "principal@sunrise.example", "");
+  C(7, "Mr Venkat Reddy", "Correspondent", "office@templecity.example", "+91 90000 00008", "https://templecity.example");
+  C(8, "Ms Priya Shetty", "Principal", "principal@gardencity.example", "+91 80000 00009");
+  C(15, "Front office", "Other", "", "+91 80000 00016");
+  const extra = ["Orchid", "Cedar", "Banyan", "Lotus", "Jasmine", "Peacock", "Harbour", "Spring Dale", "Morning Star", "Pinecrest", "Bluebell", "Westwood", "Meadows", "Emerald"];
+  const dists = [["Kerala","Ernakulam","Kerala"],["Kerala","Thiruvananthapuram","Kerala"],["Tamil Nadu","Chennai","Chennai"],["Karnataka","Bengaluru","Bangalore–Hosur"],["Delhi","South Delhi","Delhi NCR"]];
+  extra.forEach((n, i) => { const d = dists[i % dists.length]; S1.push(mk({name:`${n} Public School`, state:d[0], district:d[1], region:d[2], students:String(600 + i * 90), feeBand: DEFAULT_LISTS.feeBands[i % 4]})); });
+  const acts = [
+    {schoolId:S1[0].id, type:"Email", date:addDays(T,-9), by:"rini@edubrisk.com", outcome:"Done", notes:"Bulk mailer sent (Dec 2026 bulk)"},
+    {schoolId:S1[0].id, type:"Email", date:addDays(T,-7), by:"rini@edubrisk.com", outcome:"Interested", notes:"Principal replied asking for a demo"},
+    {schoolId:S1[0].id, type:"Demo", date:addDays(T,-1), by:"rini@edubrisk.com", outcome:"Interested", notes:"Online demo with principal and coordinator. Liked IASPIRE dashboards."},
+    {schoolId:S1[4].id, type:"Meeting", date:addDays(T,-3), by:"alvin.j@edubrisk.com", outcome:"Interested", notes:"Wants 3 products for 2,100 students; asked for a discount"},
+    {schoolId:S1[8].id, type:"Proposal", date:addDays(T,-4), by:"alvin.j@edubrisk.com", outcome:"Done", notes:"Proposal sent for IASPIRE + TeachScope360"},
+    {schoolId:S1[5].id, type:"Demo", date:addDays(T,-5), by:"arwa.f@edubrisk.com", outcome:"Interested", notes:"HPC demo"},
+    {schoolId:S1[13].id, type:"Visit", date:addDays(T,-6), by:"riaz@inspirit.example", outcome:"Interested", notes:"Visited with InspirIT team"}
+  ].map(a => ({id:uid(), createdAt:a.date, schoolEnabler:(S1.find(s => s.id === a.schoolId) || {}).enabler || "", ...a}));
+  return {team, schools:S1, acts};
+}
+
+async function initPreview() {
+  const d = previewData();
+  S.team = d.team; S.schools = d.schools; S.acts = d.acts;
+  DB.add = async (col, obj) => { const o = {id:uid(), ...obj}; (col === "schools" ? S.schools : col === "activities" ? S.acts : S.team).push(o); emitChange(); return o.id; };
+  DB.update = async (col, id, patch) => { const arr = col === "schools" ? S.schools : col === "activities" ? S.acts : S.team; const o = arr.find(x => (x.id || x.email) === id); if (o) Object.assign(o, patch); emitChange(); };
+  DB.remove = async (col, id) => { const arr = col === "schools" ? S.schools : col === "activities" ? S.acts : S.team; const i = arr.findIndex(x => (x.id || x.email) === id); if (i > -1) arr.splice(i, 1); emitChange(); };
+  DB.setTeam = async (email, obj) => { const o = S.team.find(t => t.email === email); if (o) Object.assign(o, obj); else S.team.push({email, ...obj}); emitChange(); };
+  DB.saveLists = async l => { S.lists = l; emitChange(); };
+  DB.addMany = async (col, rows) => { rows.forEach(r => S.schools.push({id:uid(), ...r})); emitChange(); };
+  DB.signOut = () => toast("Preview mode: no sign-in");
+  setPreviewRole("admin");
+}
+function setPreviewRole(r) {
+  const pick = {admin:"alvin.j@edubrisk.com", member:"rini@edubrisk.com", enabler:"riaz@inspirit.example", viewer:"swapna@edubrisk.com"}[r];
+  S.me = {...S.team.find(t => t.email === pick)};
+  S.view = null; S.f = {}; start();
+}
+
+/* ---------- Firebase ---------- */
+async function initFirebase() {
+  const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+  const [{initializeApp}, A, F] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+  const app = initializeApp(FIREBASE_CONFIG);
+  const auth = A.getAuth(app); const db = F.getFirestore(app);
+  DB.fb = {A, F, auth, db};
+  const C = n => F.collection(db, n);
+  DB.add = async (col, obj) => (await F.addDoc(C(col), obj)).id;
+  DB.update = (col, id, patch) => F.updateDoc(F.doc(db, col, id), patch);
+  DB.remove = (col, id) => F.deleteDoc(F.doc(db, col, id));
+  DB.setTeam = (email, obj) => F.setDoc(F.doc(db, "team", email.toLowerCase()), obj, {merge:true});
+  DB.saveLists = l => F.setDoc(F.doc(db, "settings", "lists"), l);
+  DB.addMany = async (col, rows) => { for (let i = 0; i < rows.length; i += 400) { const b = F.writeBatch(db); rows.slice(i, i + 400).forEach(r => b.set(F.doc(C(col)), r)); await b.commit(); } };
+  DB.signOut = () => A.signOut(auth);
+  A.onAuthStateChanged(auth, async u => {
+    if (!u) return showSignIn();
+    const email = u.email.toLowerCase();
+    let t = await F.getDoc(F.doc(db, "team", email)).catch(() => null);
+    if ((!t || !t.exists()) && BOOTSTRAP_ADMINS.includes(email)) {
+      await F.setDoc(F.doc(db, "team", email), {name:u.displayName || email, role:"admin", region:"", enabler:"", active:true});
+      t = await F.getDoc(F.doc(db, "team", email));
+    }
+    if (!t || !t.exists() || t.data().active === false) return showNoAccess(email, "You are not on the Sales team list yet. Ask Alvin or Arwa to add you.");
+    const me = {email, ...t.data()};
+    if (me.role !== "enabler" && !email.endsWith(STAFF_DOMAIN)) return showNoAccess(email, "Please sign in with your EduBrisk Google account.");
+    S.me = me;
+    const enab = me.role === "enabler";
+    F.onSnapshot(C("team"), snap => { S.team = snap.docs.map(d => ({email:d.id, ...d.data()})); emitChange(); }, () => {});
+    F.onSnapshot(F.doc(db, "settings", "lists"), d => { if (d.exists()) S.lists = {...structuredClone(DEFAULT_LISTS), ...d.data()}; emitChange(); }, () => {});
+    F.onSnapshot(enab ? F.query(C("schools"), F.where("enabler", "==", me.enabler)) : C("schools"), snap => { S.schools = snap.docs.map(d => ({id:d.id, ...d.data()})); emitChange(); }, e => toast("Could not load schools: " + e.code));
+    F.onSnapshot(enab ? F.query(C("activities"), F.where("schoolEnabler", "==", me.enabler)) : C("activities"), snap => { S.acts = snap.docs.map(d => ({id:d.id, ...d.data()})); emitChange(); }, () => {});
+    start();
+  });
+}
+
+/* ============================================================
+   LOOK: icons, chips, avatars
+   ============================================================ */
+const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const IC = {
+  today: svg('<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/>'),
+  board: svg('<rect x="3" y="3" width="5" height="18" rx="1.5"/><rect x="10" y="3" width="5" height="12" rx="1.5"/><rect x="17" y="3" width="4" height="8" rx="1.5"/>'),
+  list: svg('<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>'),
+  chart: svg('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>'),
+  upload: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>'),
+  users: svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'),
+  gear: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+  plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+  cal: svg('<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>'),
+  flame: svg('<path d="M12 22c4 0 7-2.9 7-7 0-3-2-5.5-3.5-7-.4 2-1.6 3-2.5 3 .5-3-1-6-4-9 0 3-1 5-3 7s-2 3.5-2 6c0 4.1 3 7 8 7z"/>'),
+  pen: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'),
+  x: svg('<path d="M18 6L6 18M6 6l12 12"/>'),
+  mail: svg('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/>'),
+  phone: svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
+  chat: svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+  pin: svg('<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'),
+  screen: svg('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'),
+  doc: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'),
+  flag: svg('<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'),
+  school: svg('<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5"/>'),
+  info: svg('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+  people: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  route: svg('<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>'),
+  check: svg('<path d="M20 6L9 17l-5-5"/>'),
+  download: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'),
+  sparkle: svg('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>')
+};
+const ACT_IC = {Email:"mail", Call:"phone", WhatsApp:"chat", Visit:"pin", Demo:"screen", Workshop:"people", Proposal:"doc", Meeting:"people", Note:"pen"};
+const STAGE_COLOR = {"New":"#8a8378","Replied":"#3b6fd8","Demo done":"#7a4fd0","Proposal sent":"#c0458e","Negotiating":"#d98a1c","Won":"#1f9d62","Re-engage later":"#2a9bb8","Not a fit":"#9a948a","Lost":"#c8371e"};
+const pill = st => `<span class="pill" style="--c:${STAGE_COLOR[st] || "#888"};--c-bg:${STAGE_COLOR[st] || "#888"}1c">${esc(st)}</span>`;
+const temp = t => t ? `<span class="tchip ${t.toLowerCase()}">${t === "Hot" ? IC.flame : t === "Warm" ? IC.sparkle : svg('<path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/>')}${esc(t)}</span>` : "";
+const fitDots = s => `<span class="fit" title="Fit checks: fees, infrastructure, access to management">${[s.fitFees, s.fitInfra, s.fitAccess].map(x => `<i class="${x ? "on" : ""}"></i>`).join("")}</span>`;
+/* contact info completeness */
+const mainC = s => (s.contacts || []).find(c => c.main) || (s.contacts || [])[0];
+const INFO = [["Contact person", s => (s.contacts || []).some(c => c.name)], ["Email", s => (s.contacts || []).some(c => c.email)], ["Phone", s => (s.contacts || []).some(c => c.phone)], ["Website", s => s.website], ["Students", s => s.students], ["Fee band", s => s.feeBand]];
+const gaps = s => INFO.filter(([, f]) => !f(s)).map(([l]) => l);
+const hasEmail = s => (s.contacts || []).some(c => c.email), hasPhone = s => (s.contacts || []).some(c => c.phone), hasPerson = s => (s.contacts || []).some(c => c.name);
+const infoBadge = s => { const g = gaps(s), n = INFO.length - g.length; return `<span class="info" title="${g.length ? "Missing: " + esc(g.join(", ")) : "All key details filled"}"><i class="${hasEmail(s) ? "y" : "n"}">${IC.mail}</i><i class="${hasPhone(s) ? "y" : "n"}">${IC.phone}</i><b class="${g.length ? "" : "ok"}">${n}/${INFO.length}</b></span>`; };
+const INFO_F = {"Complete": s => !gaps(s).length, "Missing email": s => !hasEmail(s), "Missing phone": s => !hasPhone(s), "No contact person": s => !hasPerson(s), "Any missing detail": s => gaps(s).length > 0};
+const AV_COL = ["#c8371e", "#3b6fd8", "#1f9d62", "#7a4fd0", "#d98a1c", "#c0458e", "#2a9bb8", "#5d544a"];
+const initials = n => String(n || "?").replace(/\(.*\)/, "").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+const avatar = (email, cls = "") => { if (!email) return `<span class="av none ${cls}" title="No owner">–</span>`; const n = nameOf(email); let h = 0; for (const c of email) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `<span class="av ${cls}" style="background:${AV_COL[h % AV_COL.length]}" title="${esc(n)}">${esc(initials(n))}</span>`; };
+const dueChip = s => { if (!s.nextDate) return ""; const late = s.nextDate < today(), now = s.nextDate === today(); return `<span class="date ${late ? "late" : now ? "now" : ""}">${IC.cal}${now ? "Today" : fdate(s.nextDate)}</span>`; };
+const emptyBox = msg => `<div class="empty">${IC.check}${msg}</div>`;
+const pageHead = (title, sub, actions = "") => `<div class="ph"><div class="t"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>${actions}</div>`;
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+function showSignIn() {
+  $("#shell").classList.add("hide"); $("#boot").classList.remove("hide");
+  $("#boot").innerHTML = `<div class="card" style="max-width:440px;padding:34px"><div class="brand" style="justify-content:center;padding:0 0 14px"><div class="mark">${IC.chart}</div><div style="text-align:left"><b style="color:var(--text)">Sales</b><span>EduBrisk Suite</span></div></div><p class="muted">Track every prospect school from first mail to signed deal.</p><button class="btn primary" id="gIn" style="width:100%;justify-content:center;margin-top:10px">Sign in with Google</button><p class="faint" style="font-size:13px;margin-top:14px">EduBrisk accounts, and enablers added to the team list.</p></div>`;
+  $("#gIn").onclick = () => { const {A, auth} = DB.fb; const p = new A.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); A.signInWithPopup(auth, p).catch(e => toast(e.message)); };
+}
+function showNoAccess(email, msg) {
+  $("#shell").classList.add("hide"); $("#boot").classList.remove("hide");
+  $("#boot").innerHTML = `<div class="card" style="max-width:460px;padding:30px"><h2 style="justify-content:center">No access</h2><p class="muted">${esc(email)}</p><p>${esc(msg)}</p><button class="btn" onclick="window.__out()">Sign out</button></div>`;
+}
+window.__out = () => DB.signOut();
+
+function tabsFor() {
+  const t = [];
+  if (!isViewer()) t.push(["today", "Today", IC.today]);
+  t.push(["board", "Pipeline", IC.board], ["schools", "Schools", IC.list]);
+  if (!isEnabler()) t.push(["dash", "Dashboard", IC.chart]);
+  if (isAdmin()) t.push(["sep"], ["import", "Import", IC.upload], ["team", "Team", IC.users], ["setup", "Setup", IC.gear]);
+  return t;
+}
+function start() {
+  $("#boot").classList.add("hide"); $("#shell").classList.remove("hide");
+  if (!S.view) S.view = isViewer() ? "dash" : "today";
+  render();
+}
+function renderBanner() {
+  if (!PREVIEW) { $("#pv").innerHTML = ""; return; }
+  $("#pv").innerHTML = `<div class="pv"><div class="in"><b>Preview</b><span>Sample schools only; nothing is saved until Firebase is connected.</span><span style="flex:1"></span><span>See it as</span>
+  <select id="pvRole" aria-label="Preview as">${Object.entries({admin:"Admin – Alvin", member:"Sales member – Rini", enabler:"Enabler – Riaz (InspirIT)", viewer:"Viewer – Swapna"}).map(([k, v]) => `<option value="${k}" ${role() === k ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>`;
+  $("#pvRole").onchange = e => setPreviewRole(e.target.value);
+}
+function myDueCount() {
+  const mine = s => isEnabler() ? s.enabler === S.me.enabler : s.ownerId === S.me.email;
+  return visible().filter(s => mine(s) && ((ACTIVE.includes(s.stage) && s.nextDate && s.nextDate <= today()) || reengageDue(s))).length;
+}
+function render() {
+  if (!S.me) return;
+  renderBanner();
+  const tabs = tabsFor();
+  if (!tabs.some(t => t[0] === S.view)) S.view = tabs[0][0];
+  const due = myDueCount();
+  $("#nav").innerHTML = tabs.map(([k, v, ic]) => k === "sep" ? `<div class="sep"></div>` : `<a data-tab="${k}" tabindex="0" class="${S.view === k ? "on" : ""}">${ic}<span>${v}</span>${k === "today" && due ? `<span class="count">${due}</span>` : ""}</a>`).join("");
+  $("#who").innerHTML = `${avatar(S.me.email)}<div><b>${esc(S.me.name || S.me.email)}</b><span>${ROLES[role()]}${isEnabler() ? " · " + esc(S.me.enabler) : ""}</span></div>`;
+  const v = {today:viewToday, board:viewBoard, schools:viewSchools, dash:viewDash, import:viewImport, team:viewTeam, setup:viewSetup}[S.view];
+  const keep = document.activeElement?.id; const pos = document.activeElement?.selectionStart;
+  $("#app").innerHTML = v();
+  if (keep && document.getElementById(keep) && $("#app").contains(document.getElementById(keep))) { const el = document.getElementById(keep); el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch {} }
+  bindView();
+}
+const go = view => { S.view = view; S.page = 0; render(); window.scrollTo(0, 0); };
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]"); if (tab) { go(tab.dataset.tab); return; }
+  const op = e.target.closest("[data-open]"); if (op) { openSchool(op.dataset.open); return; }
+  const lg = e.target.closest("[data-log]"); if (lg) { e.stopPropagation(); openSchool(lg.dataset.log, true); return; }
+  const dr = e.target.closest("[data-drill]"); if (dr) { S.f = JSON.parse(dr.dataset.drill); go("schools"); return; }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-tab]")) go(e.target.dataset.tab); });
+$("#themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; lsSet("eb-sales-theme", t); };
+$("#outBtn").onclick = () => DB.signOut();
+{ const t = lsGet("eb-sales-theme"); if (t) document.documentElement.dataset.theme = t; else if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme = "light"; }
+
+/* ============================================================
+   TODAY
+   ============================================================ */
+function agItem(s, lab) {
+  const late = isOverdue(s) || reengageDue(s);
+  return `<div class="ag">${avatar(s.ownerId || (s.enabler ? "" : ""), "sm")}<div class="body"><span class="nm" data-open="${s.id}">${esc(s.name)}</span><div class="sub">${esc(s.district)}${s.region ? " · " + esc(s.region) : ""}${infoBadge(s)}</div>
+  <div class="act">${pill(s.stage)}<span>${esc(s.stage === "Re-engage later" ? (s.notes || "Re-engage") : s.nextAction)}</span></div></div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="date ${late ? "late" : s.nextDate === today() ? "now" : ""}">${IC.cal}${lab}</span>${canLog(s) ? `<button class="lg" data-log="${s.id}" title="Log a call, mail or visit">${IC.pen}</button>` : ""}</div></div>`;
+}
+function viewToday() {
+  const T = today(), wk = addDays(T, 7);
+  const mine = s => S.todayAll ? true : (isEnabler() ? s.enabler === S.me.enabler : s.ownerId === S.me.email);
+  const pool = visible().filter(mine);
+  const act = pool.filter(s => ACTIVE.includes(s.stage) && s.nextDate);
+  const overdue = act.filter(s => s.nextDate < T).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+  const due = act.filter(s => s.nextDate === T);
+  const week = act.filter(s => s.nextDate > T && s.nextDate <= wk).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+  const re = pool.filter(reengageDue);
+  const noOwner = isEnabler() ? [] : visible().filter(s => ACTIVE.includes(s.stage) && !s.ownerId);
+  const open = pool.filter(s => ACTIVE.includes(s.stage));
+  const hot = open.filter(s => s.temperature === "Hot").sort((a, b) => MAIN.indexOf(b.stage) - MAIN.indexOf(a.stage)).slice(0, 3);
+  const h = new Date().getHours(), hi = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  const first = (S.me.name || "").split(" ")[0];
+  const days = s => { const n = Math.round((new Date(T) - new Date(s.nextDate)) / 864e5); return `${n}d late`; };
+  const col = (title, color, arr, lab, extra = "") => `<div class="card"><div class="colhead"><span class="dot" style="background:${color}"></span>${title}<span class="faint" style="margin-left:auto;font-weight:600">${arr.length}</span></div>${extra}${arr.length ? arr.map(s => agItem(s, lab(s))).join("") : emptyBox("All clear")}</div>`;
+  const needNow = overdue.length + due.length + re.length;
+  return `${pageHead(`${hi}${first ? ", " + esc(first) : ""}`, `${new Date().toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long"})} · ${S.todayAll ? "everyone's follow-ups" : "your follow-ups"}`,
+    `${isAdmin() ? `<div class="checks"><label><input type="checkbox" id="allT" ${S.todayAll ? "checked" : ""}>Everyone's</label></div>` : ""}${canAdd() ? `<button class="btn primary" id="addSchool">${IC.plus}Add school</button>` : ""}`)}
+  <div class="hero">
+   <div class="focus"><div class="k">Needs you today</div><div class="big">${needNow}<small>${needNow === 1 ? "school" : "schools"}</small></div>
+    <div style="color:var(--sideMuted);font-size:14px;position:relative;z-index:1">${needNow ? "Clear the late ones first, then today's." : "Nothing pressing. A good day to call warm leads."}</div>
+    <div class="row"><div class="chip red" data-drill='${esc(JSON.stringify({due:"Overdue", ...(S.todayAll ? {} : {owner:S.me.email})}))}'><b>${overdue.length}</b>overdue</div><div class="chip"><b>${due.length}</b>due today</div><div class="chip"><b>${week.length}</b>next 7 days</div><div class="chip" data-drill='${esc(JSON.stringify({stages:ACTIVE, ...(S.todayAll || isEnabler() ? {} : {owner:S.me.email})}))}'><b>${open.length}</b>in talks</div></div></div>
+   <div class="card next"><h2>${IC.flame}Hottest in your pipeline</h2>${hot.length ? hot.map(s => `<div class="up" data-open="${s.id}" style="cursor:pointer">${pill(s.stage)}<div style="flex:1"><b>${esc(s.name)}</b><div class="muted" style="font-size:13px">${esc(s.nextAction || "")}</div></div>${s.proposalValue ? `<b>${money(s.proposalValue)}</b>` : dueChip(s)}</div>`).join("") : emptyBox("No hot schools yet. Mark a school Hot when it is close.")}</div>
+  </div>
+  <div class="agenda">
+   ${col("Overdue", "var(--bad)", overdue, days)}
+   ${col("Today", "var(--warn)", due, () => "Today")}
+   ${col("Next 7 days", "#3b6fd8", week, s => fdate(s.nextDate))}
+  </div>
+  ${re.length || noOwner.length ? `<div class="grid g2" style="margin-top:16px">${re.length ? col("Back on the list", "#2a9bb8", re, s => fdate(s.reengageDate), `<p class="muted" style="font-size:13px;margin:0 0 4px">Re-engage date reached: call them again.</p>`) : ""}${noOwner.length ? col("In talks, no owner", "var(--faint)", noOwner, s => fdate(s.nextDate) || "–") : ""}</div>` : ""}`;
+}
+
+/* ============================================================
+   FILTERS
+   ============================================================ */
+function opts(arr, sel, all = "All") { return `<option value="">${all}</option>` + arr.map(v => `<option ${v === sel ? "selected" : ""}>${esc(v)}</option>`).join(""); }
+function fsel(key, label, arr, f, valueLabel) {
+  const v = f[key] || "";
+  return `<select data-f="${key}" class="${v ? "set" : ""}" aria-label="${label}"><option value="">${label}</option>${arr.map(o => { const val = Array.isArray(o) ? o[0] : o, lab = Array.isArray(o) ? o[1] : o; return `<option value="${esc(val)}" ${val === v ? "selected" : ""}>${esc(lab)}</option>`; }).join("")}</select>`;
+}
+function filterBar(f, withStage) {
+  const owners = [...new Set(visible().map(s => s.ownerId).filter(Boolean))].map(o => [o, nameOf(o)]);
+  const camps = [...new Set(visible().map(s => s.sourceDetail).filter(Boolean))].sort();
+  const any = Object.keys(f).some(k => f[k] && (!Array.isArray(f[k]) || f[k].length));
+  return `<div class="filters"><div class="search">${IC.search}<input id="fq" placeholder="Search school, district, contact…" value="${esc(f.q || "")}"></div>
+   ${fsel("region", "Region", S.lists.regions, f)}${withStage ? fsel("stage", "Stage", STAGES, f) : ""}
+   ${fsel("owner", "Owner", [["__none", "No owner"], ...owners], f)}${fsel("source", "Source", S.lists.sources, f)}${fsel("campaign", "Campaign", camps, f)}
+   ${fsel("temperature", "Temperature", ["Hot", "Warm", "Cold"], f)}${fsel("product", "Product", S.lists.products, f)}
+   ${withStage ? fsel("due", "Follow-up", ["Overdue", "Due today", "No next date"], f) : ""}${fsel("info", "Contact info", Object.keys(INFO_F), f)}
+   ${any ? `<button class="btn ghost small" id="fclear">${IC.x}Clear</button>` : ""}</div>`;
+}
+function applyF(arr, f) {
+  const q = norm(f.q);
+  return arr.filter(s => (!q || norm(s.name + s.district + s.state + s.group + (s.contacts || []).map(c => c.name + c.email).join("")).includes(q))
+    && (!f.region || s.region === f.region) && (!f.stage || s.stage === f.stage)
+    && (!f.stages || f.stages.includes(s.stage))
+    && (!f.owner || (f.owner === "__none" ? !s.ownerId : s.ownerId === f.owner))
+    && (!f.source || s.source === f.source) && (!f.campaign || s.sourceDetail === f.campaign)
+    && (!f.temperature || s.temperature === f.temperature) && (!f.product || (s.products || []).includes(f.product))
+    && (!f.enabler || s.enabler === f.enabler) && (!f.info || INFO_F[f.info](s))
+    && (!f.due || (f.due === "Overdue" ? isOverdue(s) : f.due === "Due today" ? (ACTIVE.includes(s.stage) && s.nextDate === today()) : (ACTIVE.includes(s.stage) && !s.nextDate))));
+}
+function bindFilters(f) {
+  const q = $("#fq"); if (q) q.oninput = e => { f.q = e.target.value; S.page = 0; render(); };
+  document.querySelectorAll("[data-f]").forEach(el => el.onchange = e => { f[el.dataset.f] = e.target.value; delete f.stages; S.page = 0; render(); });
+  const c = $("#fclear"); if (c) c.onclick = () => { for (const k in f) delete f[k]; S.page = 0; render(); };
+}
+
+/* ============================================================
+   PIPELINE BOARD
+   ============================================================ */
+function viewBoard() {
+  const f = S.boardF, arr = applyF(visible(), f);
+  const cols = MAIN.map(st => {
+    const items = arr.filter(s => s.stage === st).sort((a, b) => (a.nextDate || "9").localeCompare(b.nextDate || "9"));
+    const show = items.slice(0, 40), val = items.reduce((t, s) => t + Number(s.proposalValue || 0), 0);
+    return `<div class="col" data-col="${st}"><div class="hd"><span class="pill" style="--c:${STAGE_COLOR[st]};--c-bg:transparent;padding-left:0">${esc(st)}</span><span class="ct">${items.length}</span></div>
+    <div class="sum">${val ? money(val) + " in proposals" : st === "New" ? "Not contacted yet" : ""}</div><div class="bar" style="background:${STAGE_COLOR[st]}"></div>
+    ${show.map(s => `<div class="kc" draggable="${canEdit(s)}" data-card="${s.id}" data-open="${s.id}"><div class="t"><span>${esc(s.name)}</span>${s.temperature ? temp(s.temperature) : ""}</div>
+      <div class="m">${esc(s.district)}${s.enabler ? " · " + esc(s.enabler) : ""}${infoBadge(s)}</div>
+      ${s.nextAction ? `<div class="na"><span>${esc(s.nextAction)}</span>${dueChip(s)}</div>` : ""}
+      <div class="ft">${avatar(s.ownerId, "sm")}<span>${esc(nameOf(s.ownerId) || "No owner")}</span>${s.proposalValue ? `<span class="v">${money(s.proposalValue)}</span>` : `<span class="v">${fitDots(s)}</span>`}</div></div>`).join("")}
+    ${items.length > show.length ? `<button class="btn small more" data-drill='${esc(JSON.stringify({...f, stage:st}))}'>See all ${items.length} in the list</button>` : ""}
+    ${!items.length ? `<div class="empty" style="padding:30px 4px">Drop a school here</div>` : ""}</div>`;
+  }).join("");
+  const help = {"Re-engage later":"Comes back to New on its date", "Not a fit":"Kept so it is not mailed again", "Lost":"Reason is recorded"};
+  const exits = EXITS.map(st => `<div class="exit" data-col="${st}" data-drill='${esc(JSON.stringify({stage:st}))}'>${pill(st)}<small>${help[st]}</small><b>${arr.filter(s => s.stage === st).length}</b></div>`).join("");
+  return `${pageHead("Pipeline", `Drag a card to move its stage${canAdd() ? "" : " (read only)"}; drop it on an exit to close it.`, canAdd() ? `<button class="btn primary" id="addSchool">${IC.plus}Add school</button>` : "")}
+  ${filterBar(f, false)}<div class="board">${cols}</div><div class="exits">${exits}</div>`;
+}
+function bindBoard() {
+  bindFilters(S.boardF);
+  document.querySelectorAll("[data-card]").forEach(c => c.ondragstart = e => { e.dataTransfer.setData("text/plain", c.dataset.card); e.dataTransfer.effectAllowed = "move"; });
+  document.querySelectorAll("[data-col]").forEach(col => {
+    col.ondragover = e => { e.preventDefault(); col.classList.add("drop"); };
+    col.ondragleave = () => col.classList.remove("drop");
+    col.ondrop = e => { e.preventDefault(); col.classList.remove("drop"); const id = e.dataTransfer.getData("text/plain"); const s = S.schools.find(x => x.id === id); if (s && s.stage !== col.dataset.col && canEdit(s)) moveStage(s, col.dataset.col); };
+  });
+}
+
+/* quick stage move */
+function chipChecks(cls, arr, sel) { return `<div class="checks">${arr.map(p => `<label><input type="checkbox" class="${cls}" value="${esc(p)}" ${sel.includes(p) ? "checked" : ""}>${esc(p)}</label>`).join("")}</div>`; }
+function moveStage(s, stage) {
+  const body = `<p style="margin:0 0 16px">Move <b>${esc(s.name)}</b><br>${pill(s.stage)} <span class="faint">→</span> ${pill(stage)}</p>
+   <div class="fields" style="grid-template-columns:1fr 1fr">
+   ${ACTIVE.includes(stage) ? `<div class="w3"><label class="req">Next action</label><input id="mvNA" value="${esc(s.nextAction)}" placeholder="e.g. Book demo"></div><div><label class="req">Next action date</label><input type="date" id="mvND" value="${esc(s.nextDate || addDays(today(), 3))}"></div>` : ""}
+   ${stage === "Re-engage later" ? `<div><label class="req">Re-engage on</label><input type="date" id="mvRE" value="${esc(s.reengageDate || addDays(today(), 60))}"></div>` : ""}
+   ${stage === "Lost" ? `<div class="w3"><label class="req">Lost reason</label><select id="mvLR">${opts(S.lists.lostReasons, s.lostReason, "Choose…")}</select></div>` : ""}
+   ${stage === "Won" ? `<div class="w3"><label class="req">Products signed</label>${chipChecks("mvP", S.lists.products, s.products || [])}</div><div><label>Contract value (₹ / year)</label><input id="mvPV" type="number" value="${esc(s.proposalValue)}"></div>` : ""}
+   <div class="w3"><label>Note for the activity log</label><textarea id="mvNote" placeholder="Optional"></textarea></div></div><div class="err" id="mvErr"></div>`;
+  dialog("Move stage", body, `<button class="btn" data-close>Cancel</button><button class="btn primary" id="mvSave">${IC.check}Move</button>`);
+  $("#mvSave").onclick = async () => {
+    const p = {stage, stageAt:today(), updatedAt:today()};
+    if ($("#mvNA")) { p.nextAction = $("#mvNA").value.trim(); p.nextDate = $("#mvND").value; }
+    if ($("#mvRE")) p.reengageDate = $("#mvRE").value;
+    if ($("#mvLR")) p.lostReason = $("#mvLR").value;
+    if ($("#mvPV")) { p.products = [...document.querySelectorAll(".mvP:checked")].map(x => x.value); p.proposalValue = $("#mvPV").value; }
+    const miss = needs(stage, {...s, ...p}); if (miss.length) { $("#mvErr").textContent = "Please add: " + miss.join(", "); return; }
+    if (!s.ownerId && isMember()) p.ownerId = S.me.email;
+    const prev = s.stage, note = $("#mvNote").value.trim();
+    try {
+      await DB.update("schools", s.id, p);
+      await DB.add("activities", {schoolId:s.id, schoolEnabler:s.enabler || "", type:"Note", date:today(), by:S.me.email, outcome:"Done", notes:`Stage: ${prev} → ${stage}${note ? ". " + note : ""}`, createdAt:new Date().toISOString()});
+      closeModal(); toast(`${s.name} moved to ${stage}`);
+    } catch (e) { $("#mvErr").textContent = "Not saved: " + (e.code || e.message); }
+  };
+}
+
+/* ============================================================
+   SCHOOLS LIST
+   ============================================================ */
+function viewSchools() {
+  const f = S.f; const arr = applyF(visible(), f).sort((a, b) => a.name.localeCompare(b.name));
+  const per = 100, pages = Math.max(1, Math.ceil(arr.length / per)); if (S.page >= pages) S.page = 0;
+  const rows = arr.slice(S.page * per, S.page * per + per);
+  return `${pageHead("Schools", `${arr.length} of ${visible().length} schools${f.stages ? " · " + f.stages.join(", ") : ""}`,
+    `${isAdmin() ? `<button class="btn" id="exportBtn">${IC.download}Export</button>` : ""}${canAdd() ? `<button class="btn primary" id="addSchool">${IC.plus}Add school</button>` : ""}`)}
+   ${filterBar(f, true)}
+   ${(() => { const base = applyF(visible(), {...f, info:""}); return `<div class="gapbar">${[["Missing email", IC.mail], ["Missing phone", IC.phone], ["No contact person", IC.people], ["Complete", IC.check]].map(([k, ic]) => `<button data-info="${k}" class="${f.info === k ? "on" : ""}">${ic}${k}<b>${base.filter(INFO_F[k]).length}</b></button>`).join("")}</div>`; })()}
+   <div class="tablewrap"><table><thead><tr><th>School</th><th>Stage</th><th>Owner</th><th>Next step</th><th>Source</th><th>Fit</th></tr></thead><tbody>
+   ${rows.map(s => `<tr data-open="${s.id}"><td><b>${esc(s.name)}</b>${infoBadge(s)}<span class="s2">${esc(s.district)}${s.region ? " · " + esc(s.region) : ""}${s.group ? " · " + esc(s.group) : ""}</span></td>
+   <td>${pill(s.stage)}${s.temperature ? `<span class="s2">${temp(s.temperature)}</span>` : ""}</td>
+   <td><span class="ownr">${avatar(s.ownerId, "sm")}${esc(nameOf(s.ownerId) || "—")}</span></td>
+   <td>${s.stage === "Lost" ? `<span class="muted">${esc(s.lostReason)}</span>` : s.stage === "Re-engage later" ? `<span class="date ${reengageDue(s) ? "late" : ""}">${IC.cal}${fdate(s.reengageDate)}</span>` : s.nextAction ? `${esc(s.nextAction)}<span class="s2">${dueChip(s)}</span>` : `<span class="faint">—</span>`}</td>
+   <td>${esc(s.source)}<span class="s2">${esc(s.sourceDetail)}</span></td><td>${fitDots(s)}</td></tr>`).join("") || `<tr><td colspan="6">${emptyBox("No schools match these filters.")}</td></tr>`}
+   </tbody></table></div>
+   ${pages > 1 ? `<div class="pager"><button class="btn small" id="pPrev" ${S.page ? "" : "disabled"}>← Prev</button><span class="muted">Page ${S.page + 1} of ${pages}</span><button class="btn small" id="pNext" ${S.page < pages - 1 ? "" : "disabled"}>Next →</button></div>` : ""}`;
+}
+
+/* ============================================================
+   DRAWER + DIALOG
+   ============================================================ */
+function dialog(title, body, foot) {
+  $("#modalRoot").innerHTML = `<div class="overlay mid" id="ov"><div class="dialog" role="dialog" aria-label="${esc(title)}"><div class="dhead" style="border-radius:18px 18px 0 0"><div class="row"><h2 style="font-size:20px">${title}</h2><button class="x" data-close aria-label="Close">${IC.x}</button></div></div><div style="padding:20px 24px">${body}</div><div class="dfoot" style="border-radius:0 0 18px 18px">${foot}</div></div></div>`;
+  $("#ov").addEventListener("click", e => { if (e.target.id === "ov" || e.target.closest("[data-close]")) closeModal(); });
+}
+function closeModal() { $("#modalRoot").innerHTML = ""; }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#ov")) closeModal(); });
+
+function blankSchool() {
+  return {name:"", state:"", district:"", region:S.me.region || "", board:"CBSE", group:"", website:"", yearEst:"", highestGrade:"12", students:"", feeBand:"", lms:"", fitFees:false, fitInfra:false, fitAccess:false, stage:isEnabler() ? "Replied" : "New", temperature:"", ownerId:isAdmin() ? "" : S.me.email, source:isEnabler() ? "Enabler" : "", sourceDetail:isEnabler() ? S.me.enabler : "", enabler:isEnabler() ? S.me.enabler : "", products:[], nextAction:"", nextDate:"", reengageDate:"", lostReason:"", proposalValue:"", notes:"", contacts:[]};
+}
+let EDIT = null;
+function stepper(ro) {
+  const cur = EDIT.stage, ci = MAIN.indexOf(cur);
+  return `<div class="stepper">${MAIN.map((st, i) => `<button type="button" data-step="${st}" style="--c:${STAGE_COLOR[st]}" class="${st === cur ? "cur" : ci > i ? "done" : ""}" ${ro ? "disabled" : ""}>${esc(st)}</button>`).join("")}
+  ${EXITS.map(st => `<button type="button" data-step="${st}" style="--c:${STAGE_COLOR[st]}" class="ex ${st === cur ? "cur" : ""}" ${ro ? "disabled" : ""}>${esc(st)}</button>`).join("")}</div>`;
+}
+function openSchool(id, focusLog) {
+  const s = id ? S.schools.find(x => x.id === id) : blankSchool();
+  if (!s) return;
+  EDIT = structuredClone(s); EDIT.contacts = EDIT.contacts || []; EDIT.products = EDIT.products || [];
+  const ro = id ? !canEdit(s) : false, dis = ro ? "disabled" : "";
+  const f = (k, lab, type = "text", cls = "", req) => `<div class="${cls}"><label class="${req ? "req" : ""}">${lab}</label><input data-k="${k}" type="${type}" value="${esc(EDIT[k])}" ${dis}></div>`;
+  const sel = (k, lab, arr, cls = "", req, all = "—") => `<div class="${cls}"><label class="${req ? "req" : ""}">${lab}</label><select data-k="${k}" ${dis}>${opts(arr, EDIT[k], all)}</select></div>`;
+  const ownerSel = `<div><label>Owner</label><select data-k="ownerId" ${isAdmin() ? "" : "disabled"}><option value="">No owner</option>${S.team.filter(t => t.active !== false && t.role !== "viewer").map(t => `<option value="${esc(t.email)}" ${t.email === EDIT.ownerId ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div>`;
+  const acts = id ? S.acts.filter(a => a.schoolId === id).sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt)) : [];
+  const main = (EDIT.contacts || []).find(c => c.main) || EDIT.contacts[0];
+  const left = `
+  <div class="sec"><h3>${IC.route}Next step</h3><div class="fields">
+   <div><label>Temperature</label><select data-k="temperature" ${dis}>${opts(["Hot", "Warm", "Cold"], EDIT.temperature, "—")}</select></div>${ownerSel}
+   ${f("proposalValue", "Value (₹ per year)", "number")}
+   ${f("nextAction", "Next action", "text", "w2 stg-active")}${f("nextDate", "Next action date", "date", "stg-active")}
+   ${f("reengageDate", "Re-engage on", "date", "stg-re")}
+   ${sel("lostReason", "Lost reason", S.lists.lostReasons, "w2 stg-lost")}
+   <div class="w3"><label>Products of interest / signed</label>${chipChecks("prod", S.lists.products, EDIT.products).replace(/<input /g, `<input ${dis} `)}</div>
+  </div></div>
+  <div class="sec"><h3>${IC.school}School</h3><div class="fields">
+   ${f("name", "School name", "text", "w2", true)}${sel("board", "Board", S.lists.boards)}
+   ${f("state", "State", "text", "", true)}${f("district", "District / city", "text", "", true)}${sel("region", "Region", S.lists.regions)}
+   ${f("group", "Group or trust", "text", "w2")}${f("yearEst", "Year established", "number")}
+   ${f("website", "Website", "url", "w2")}${sel("highestGrade", "Highest grade", ["8", "10", "12"])}
+   ${f("students", "Students (approx.)", "number")}${sel("feeBand", "Annual fee band", S.lists.feeBands)}${f("lms", "Current LMS / ERP")}
+   <div class="w3"><label>Fit checks</label><div class="checks">
+    <label><input type="checkbox" data-c="fitFees" ${EDIT.fitFees ? "checked" : ""} ${dis}>Fees above ₹60k</label>
+    <label><input type="checkbox" data-c="fitInfra" ${EDIT.fitInfra ? "checked" : ""} ${dis}>Smart boards / Wi-Fi</label>
+    <label><input type="checkbox" data-c="fitAccess" ${EDIT.fitAccess ? "checked" : ""} ${dis}>Access to management</label></div></div>
+  </div></div>
+  <div class="sec"><h3>${IC.flag}Where it came from</h3><div class="fields">
+   ${sel("source", "Lead source", S.lists.sources, "", true)}${f("sourceDetail", "Campaign / referred by", "text")}
+   <div><label>Enabler handling it</label><select data-k="enabler" ${isAdmin() ? "" : "disabled"}>${opts(S.lists.enablers, EDIT.enabler, "None (EduBrisk)")}</select></div>
+  </div></div>
+  <div class="sec"><h3>${IC.people}Contacts</h3><div id="contacts"></div>${ro ? "" : `<button class="btn small" id="addC">${IC.plus}Add contact</button>`}</div>
+  <div class="sec"><h3>${IC.pen}Notes</h3><textarea data-k="notes" ${dis}>${esc(EDIT.notes)}</textarea></div>`;
+  const right = id ? `<div class="sec" id="logBox"><h3>${IC.pen}Log activity</h3>${canLog(s) ? `<div class="fields" style="grid-template-columns:1fr 1fr">
+   <div><label>Type</label><select id="aType">${opts(S.lists.activityTypes, "Call", "Type")}</select></div>
+   <div><label>Date</label><input type="date" id="aDate" value="${today()}"></div>
+   <div class="w3"><label>Outcome</label><select id="aOut">${opts(S.lists.outcomes, "", "—")}</select></div>
+   <div class="w3"><label>What happened</label><textarea id="aNotes" placeholder="e.g. Principal wants a demo next week"></textarea></div></div>
+   <p class="muted" style="font-size:13px;margin:10px 0 0">${canEdit(s) ? "Saved together with any change to the stage or next step." : "You can log activity; only the owner or an admin can change this school."}</p>
+   ${canEdit(s) ? "" : `<button class="btn primary" id="aSave" style="margin-top:10px">${IC.check}Save activity</button>`}` : `<p class="muted">View only.</p>`}
+   <div class="err" id="aErr"></div></div>
+   <div class="sec"><h3>${IC.today}Activity<span class="faint" style="margin-left:auto;font-weight:600">${acts.length}</span></h3><div class="timeline">${acts.map(a => `<div class="ev"><div class="ic">${IC[ACT_IC[a.type] || "pen"]}</div><div><div class="h"><b>${esc(a.type)}</b> · ${fdate(a.date)} · ${esc(nameOf(a.by))}${a.outcome ? ` · ${esc(a.outcome)}` : ""}</div><div class="tx">${esc(a.notes)}</div></div></div>`).join("") || emptyBox("No activity yet")}</div>
+   <p class="faint" style="font-size:12.5px;margin:4px 0 0">Added ${fdate(s.createdAt)} by ${esc(nameOf(s.createdBy))}</p></div>` : `<div class="sec"><h3>${IC.info}New school</h3><p class="muted" style="margin:0">Fill in the school and where it came from, then save. Calls, mails and demos can be logged once it is saved.</p></div>`;
+  const head = `<div class="dhead"><div class="row"><div style="flex:1"><h2>${id ? esc(s.name) : "Add a school"}</h2>${id ? `<div class="meta">${esc(s.district)}${s.state ? ", " + esc(s.state) : ""}${main ? ` · ${esc(main.name)}${main.designation ? " (" + esc(main.designation) + ")" : ""}` : ""}${ro ? " · view only" : ""}</div><div class="miss">${gaps(s).length ? gaps(s).map(g => `<span>No ${esc(g.toLowerCase())}</span>`).join("") : `<span class="ok">All key details filled</span>`}</div>` : ""}</div><button class="x" data-close aria-label="Close">${IC.x}</button></div><div id="stepWrap">${stepper(ro)}</div></div>`;
+  const foot = `<div class="dfoot"><div class="err" id="sErr" style="margin:0 auto 0 0;align-self:center"></div>${id && isAdmin() ? `<button class="btn danger" id="delS">Delete</button>` : ""}<button class="btn" data-close>Close</button>${ro ? "" : `<button class="btn primary" id="saveS">${IC.check}Save</button>`}</div>`;
+  $("#modalRoot").innerHTML = `<div class="overlay" id="ov"><div class="drawer" role="dialog" aria-label="School">${head}<div class="dbody"><div>${left}</div><div>${right}</div></div>${foot}</div></div>`;
+  $("#ov").addEventListener("click", e => { if (e.target.id === "ov" || e.target.closest("[data-close]")) closeModal(); });
+  drawContacts(ro); stageVis(); bindStepper(ro);
+  document.querySelectorAll("#ov [data-k]").forEach(el => el.oninput = el.onchange = () => { EDIT[el.dataset.k] = el.value; if (el.dataset.k === "feeBand" && /60k–1L|Above/.test(el.value)) { EDIT.fitFees = true; document.querySelector('[data-c="fitFees"]').checked = true; } });
+  document.querySelectorAll("#ov [data-c]").forEach(el => el.onchange = () => EDIT[el.dataset.c] = el.checked);
+  document.querySelectorAll("#ov .prod").forEach(el => el.onchange = () => EDIT.products = [...document.querySelectorAll("#ov .prod:checked")].map(x => x.value));
+  if ($("#addC")) $("#addC").onclick = () => { EDIT.contacts.push({name:"", designation:"", email:"", phone:"", main:!EDIT.contacts.length}); drawContacts(false); };
+  if ($("#saveS")) $("#saveS").onclick = () => saveSchool(id, s);
+  if ($("#aSave")) $("#aSave").onclick = () => saveActivityOnly(s);
+  if ($("#delS")) $("#delS").onclick = () => {
+    dialog("Delete school", `<p style="margin:0">Delete <b>${esc(s.name)}</b> and its ${acts.length} activities? This cannot be undone.</p>`, `<button class="btn" data-close>Cancel</button><button class="btn primary" id="delGo" style="background:var(--bad);border-color:var(--bad)">Delete</button>`);
+    $("#delGo").onclick = async () => { await DB.remove("schools", id); for (const a of acts) await DB.remove("activities", a.id); closeModal(); toast("Deleted"); };
+  };
+  if (focusLog && $("#aNotes")) setTimeout(() => $("#aNotes").focus(), 80);
+}
+function bindStepper(ro) {
+  if (ro) return;
+  document.querySelectorAll("#ov [data-step]").forEach(b => b.onclick = () => { EDIT.stage = b.dataset.step; $("#stepWrap").innerHTML = stepper(false); bindStepper(false); stageVis(); });
+}
+function stageVis() {
+  const st = EDIT.stage;
+  document.querySelectorAll("#ov .stg-active").forEach(e => e.classList.toggle("hide", !ACTIVE.includes(st)));
+  document.querySelectorAll("#ov .stg-re").forEach(e => e.classList.toggle("hide", st !== "Re-engage later"));
+  document.querySelectorAll("#ov .stg-lost").forEach(e => e.classList.toggle("hide", st !== "Lost"));
+  document.querySelectorAll("#ov .stg-active label, #ov .stg-re label, #ov .stg-lost label").forEach(l => l.classList.add("req"));
+}
+function drawContacts(ro) {
+  const box = $("#contacts"); if (!box) return;
+  box.innerHTML = EDIT.contacts.map((c, i) => `<div class="contact">
+   <input placeholder="Name" data-ci="${i}" data-cf="name" value="${esc(c.name)}" ${ro ? "disabled" : ""}>
+   <select data-ci="${i}" data-cf="designation" ${ro ? "disabled" : ""}>${opts(S.lists.designations, c.designation, "Designation")}</select>
+   <input placeholder="Email" data-ci="${i}" data-cf="email" value="${esc(c.email)}" ${ro ? "disabled" : ""}>
+   <input placeholder="Phone / WhatsApp" data-ci="${i}" data-cf="phone" value="${esc(c.phone)}" ${ro ? "disabled" : ""}>
+   <label class="mn" title="Main contact"><input type="radio" name="mainC" data-main="${i}" ${c.main ? "checked" : ""} ${ro ? "disabled" : ""}>Main</label>
+   ${ro ? "" : `<button class="x" style="width:32px;height:32px" data-delc="${i}" aria-label="Remove contact">${IC.x}</button>`}</div>`).join("") || `<div class="muted" style="margin-bottom:10px;font-size:14px">No contacts yet.</div>`;
+  box.querySelectorAll("[data-cf]").forEach(el => el.oninput = el.onchange = () => EDIT.contacts[el.dataset.ci][el.dataset.cf] = el.value);
+  box.querySelectorAll("[data-main]").forEach(el => el.onchange = () => EDIT.contacts.forEach((c, i) => c.main = String(i) === el.dataset.main));
+  box.querySelectorAll("[data-delc]").forEach(el => el.onclick = () => { EDIT.contacts.splice(Number(el.dataset.delc), 1); drawContacts(false); });
+}
+function dupOf(d, id) { const k = norm(d.name) + "|" + norm(d.district); return S.schools.find(x => x.id !== id && norm(x.name) + "|" + norm(x.district) === k); }
+async function saveSchool(id, orig) {
+  const d = EDIT, err = $("#sErr"); err.textContent = "";
+  const miss = [];
+  if (!d.name.trim()) miss.push("school name"); if (!d.state.trim()) miss.push("state"); if (!d.district.trim()) miss.push("district"); if (!d.source) miss.push("lead source");
+  miss.push(...needs(d.stage, d));
+  if (miss.length) { err.textContent = "Please add: " + miss.join(", "); return; }
+  const dup = dupOf(d, id); if (dup) { err.textContent = `Already in the pipeline: ${dup.name}, ${dup.district} (${dup.stage}).`; return; }
+  const aType = $("#aType"), aNotes = $("#aNotes");
+  const hasAct = aNotes && aNotes.value.trim();
+  const clean = {...d}; delete clean.id;
+  if (!ACTIVE.includes(d.stage)) { clean.nextAction = ""; clean.nextDate = ""; }
+  if (d.stage !== "Re-engage later") clean.reengageDate = ""; if (d.stage !== "Lost") clean.lostReason = "";
+  clean.contacts = d.contacts.filter(c => c.name || c.email || c.phone);
+  clean.updatedAt = today();
+  /* only admins reassign; a member who saves a school with no owner takes it */
+  if (id && !isAdmin()) clean.ownerId = orig.ownerId || (isMember() ? S.me.email : "");
+  const prev = orig.stage, act = {type:hasAct ? aType.value || "Note" : "Note", date:$("#aDate")?.value || today(), outcome:$("#aOut")?.value || "", text:hasAct ? aNotes.value.trim() : ""};
+  try {
+    if (id) {
+      if (prev !== d.stage) clean.stageAt = today();
+      await DB.update("schools", id, clean);
+      if (hasAct || prev !== d.stage) await DB.add("activities", {schoolId:id, schoolEnabler:clean.enabler || "", type:act.type, date:act.date, by:S.me.email, outcome:act.outcome, notes:act.text + (prev !== d.stage ? `${act.text ? " · " : ""}Stage: ${prev} → ${d.stage}` : ""), createdAt:new Date().toISOString()});
+    } else {
+      Object.assign(clean, {createdBy:S.me.email, createdAt:today(), stageAt:today()});
+      if (isEnabler()) clean.enabler = S.me.enabler;
+      await DB.add("schools", clean);
+    }
+    closeModal(); toast("Saved");
+  } catch (e) { err.textContent = "Not saved: " + (e.code || e.message); }
+}
+async function saveActivityOnly(s) {
+  const n = $("#aNotes").value.trim(); if (!n) { $("#aErr").textContent = "Write what happened."; return; }
+  try { await DB.add("activities", {schoolId:s.id, schoolEnabler:s.enabler || "", type:$("#aType").value || "Note", date:$("#aDate").value || today(), by:S.me.email, outcome:$("#aOut").value, notes:n, createdAt:new Date().toISOString()}); closeModal(); toast("Activity saved"); }
+  catch (e) { $("#aErr").textContent = "Not saved: " + (e.code || e.message); }
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function hbars(rows, drillKey) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<div class="hbars">${rows.map(([k, n, col, drill]) => `<div class="row" data-drill='${esc(JSON.stringify(drill || {[drillKey]:k}))}'><span>${esc(k)}</span><div class="trk"><div class="fill" style="width:${Math.max(n ? 3 : 0, n / max * 100)}%;${col ? "background:" + col : ""}"></div></div><b class="right">${n}</b></div>`).join("") || emptyBox("Nothing yet")}</div>`;
+}
+function ringSvg(pct) {
+  const r = 42, c = 2 * Math.PI * r, off = c * (1 - Math.min(1, pct));
+  return `<svg viewBox="0 0 104 104" role="img" aria-label="${Math.round(pct * 100)}% of target"><circle cx="52" cy="52" r="${r}" fill="none" stroke="#ffffff1f" stroke-width="11"/><circle cx="52" cy="52" r="${r}" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)"/><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#e8553a"/></linearGradient></defs><text x="52" y="58" text-anchor="middle" fill="#f3efe7" font-size="19" font-weight="800">${Math.round(pct * 100)}%</text></svg>`;
+}
+function viewDash() {
+  const all = visible(); const T = today(), m0 = T.slice(0, 7);
+  const won = all.filter(s => s.stage === "Won"), open = all.filter(s => ACTIVE.includes(s.stage)), overdue = all.filter(isOverdue);
+  const demosMonth = S.acts.filter(a => a.type === "Demo" && (a.date || "").startsWith(m0)).length;
+  const sum = arr => arr.reduce((t, s) => t + Number(s.proposalValue || 0), 0);
+  const negVal = sum(all.filter(s => s.stage === "Negotiating")), wonVal = sum(won);
+  const target = Number(S.lists.target) || 100;
+  const reached = i => all.filter(s => MAIN.indexOf(s.stage) >= i).length;
+  const r0 = Math.max(1, reached(0));
+  const funnel = MAIN.map((st, i) => { const n = reached(i), cur = all.filter(s => s.stage === st).length, conv = i ? (reached(i - 1) ? Math.round(n / reached(i - 1) * 100) : 0) : null;
+    return `<div class="fn" data-drill='${esc(JSON.stringify({stage:st}))}'><span class="nm">${esc(st)}</span><div class="tr"><div class="b" style="width:${Math.max(6, n / r0 * 100)}%;background:${STAGE_COLOR[st]}">${n}</div></div><span class="cv">${conv === null ? "" : conv + "%"}<br><span class="faint">${cur} here</span></span></div>`; }).join("");
+  const regs = S.lists.regions.filter(r => all.some(s => s.region === r));
+  const maxCell = Math.max(1, ...regs.flatMap(r => MAIN.map(st => all.filter(s => s.region === r && s.stage === st).length)));
+  const regionTable = regs.map(r => `<tr><td><b>${esc(r)}</b></td>${MAIN.map(st => { const n = all.filter(s => s.region === r && s.stage === st).length; return `<td class="c ${n ? "" : "z"}" data-drill='${esc(JSON.stringify({region:r, stage:st}))}' style="${n ? `background:${STAGE_COLOR[st]}${Math.round(20 + n / maxCell * 60).toString(16).padStart(2, "0")}` : ""}">${n || "·"}</td>`; }).join("")}</tr>`).join("");
+  const owners = [...new Set(all.map(s => s.ownerId).filter(Boolean))];
+  const wk = addDays(T, -7);
+  const ownerRows = owners.map(o => { const od = all.filter(s => s.ownerId === o && isOverdue(s)).length; return `<tr data-drill='${esc(JSON.stringify({owner:o, stages:ACTIVE}))}'><td><span class="ownr">${avatar(o, "sm")}${esc(nameOf(o))}</span></td><td class="right">${all.filter(s => s.ownerId === o && ACTIVE.includes(s.stage)).length}</td><td class="right ${od ? "overdue" : "faint"}">${od}</td><td class="right">${S.acts.filter(a => a.by === o && a.date >= wk).length}</td><td class="right"><b>${all.filter(s => s.ownerId === o && s.stage === "Won").length}</b></td></tr>`; }).join("");
+  const camps = [...new Set(all.filter(s => ["Campaign", "CEO outreach"].includes(s.source)).map(s => s.sourceDetail || s.source))];
+  const campRows = camps.map(c => { const a = all.filter(s => (s.sourceDetail || s.source) === c && ["Campaign", "CEO outreach"].includes(s.source)); const replied = a.filter(s => s.stage !== "New" && s.stage !== "Not a fit").length; const rate = a.length ? Math.round(replied / a.length * 100) : 0;
+    return `<tr data-drill='${esc(JSON.stringify({campaign:c}))}'><td><b>${esc(c)}</b><div class="hbars" style="margin:6px 0 0"><div class="trk" style="height:6px"><div class="fill" style="width:${rate}%"></div></div></div><span class="faint" style="font-size:12px">${rate}% replied</span></td><td class="right">${a.length}</td><td class="right">${replied}</td><td class="right">${a.filter(s => MAIN.indexOf(s.stage) >= 2).length}</td><td class="right"><b>${a.filter(s => s.stage === "Won").length}</b></td></tr>`; }).join("");
+  const prodRows = S.lists.products.map(p => [p, all.filter(s => (s.products || []).includes(p) && s.stage !== "Won").length, won.filter(s => (s.products || []).includes(p)).length]);
+  return `${pageHead("Dashboard", "Every number and bar opens the schools behind it.")}
+  <div class="kpis">
+   <div class="card kpi ring" data-drill='{"stage":"Won"}'>${ringSvg(won.length / target)}<div><div class="l">Schools signed this year</div><div class="v">${won.length}<span style="font-size:18px;color:var(--sideMuted);font-weight:600"> / ${target}</span></div><div class="s">${Math.max(0, target - won.length)} to go</div></div></div>
+   <div class="card kpi" data-drill='${esc(JSON.stringify({stages:ACTIVE}))}'><div class="l">In talks</div><div class="v">${open.length}</div><div class="s">Replied to Negotiating</div></div>
+   <div class="card kpi" data-drill='{"due":"Overdue"}'><div class="l">Overdue follow-ups</div><div class="v ${overdue.length ? "overdue" : ""}">${overdue.length}</div><div class="s">${overdue.length ? "Need a call today" : "All on time"}</div></div>
+   <div class="card kpi" data-drill='{"stage":"Negotiating"}'><div class="l">Close to signing</div><div class="v" style="font-size:28px">${money(negVal) || "₹0"}</div><div class="s">per year, in Negotiating</div></div>
+   <div class="card kpi" data-drill='{"stage":"Won"}'><div class="l">Signed</div><div class="v" style="font-size:28px;color:var(--good)">${money(wonVal) || "₹0"}</div><div class="s">per year · ${demosMonth} demos this month</div></div>
+  </div>
+  <div class="grid dash3" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-bottom:16px">
+   <div class="card"><h2>Funnel<span class="n">schools that reached each stage</span></h2><div class="funnel">${funnel}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${EXITS.map(st => `<span data-drill='${esc(JSON.stringify({stage:st}))}' style="cursor:pointer">${pill(st + ": " + all.filter(s => s.stage === st).length).replace(`--c:#888`, `--c:${STAGE_COLOR[st]}`).replace(`--c-bg:#8881c`, `--c-bg:${STAGE_COLOR[st]}1c`)}</span>`).join("")}</div></div>
+   <div class="card"><h2>By owner</h2><table><thead><tr><th>Owner</th><th class="right">Open</th><th class="right">Late</th><th class="right">7-day activity</th><th class="right">Won</th></tr></thead><tbody>${ownerRows || `<tr><td colspan="5">${emptyBox("No owners yet")}</td></tr>`}</tbody></table></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>By region</h2><div style="overflow:auto"><table class="heat"><thead><tr><th>Region</th>${MAIN.map(st => `<th style="text-align:center">${esc(st)}</th>`).join("")}</tr></thead><tbody>${regionTable || `<tr><td>${emptyBox("No schools yet")}</td></tr>`}</tbody></table></div></div>
+  <div class="grid dash3" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)">
+   <div class="card"><h2>Campaigns</h2><table><thead><tr><th>Campaign</th><th class="right">Sent</th><th class="right">Replied</th><th class="right">Demo+</th><th class="right">Won</th></tr></thead><tbody>${campRows || `<tr><td colspan="5">${emptyBox("No campaigns yet")}</td></tr>`}</tbody></table></div>
+   <div class="card"><h2>Lead source</h2>${hbars(S.lists.sources.map(k => [k, all.filter(s => s.source === k).length]).filter(r => r[1]), "source")}</div>
+   <div class="card"><h2>Products</h2>${prodRows.map(([p, i, w]) => `<div class="hbars"><div class="row" data-drill='${esc(JSON.stringify({product:p}))}' style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(p)}</b><span class="s2 muted" style="display:block;font-size:12.5px">${i} interested · ${w} signed</span></span><span class="pill" style="--c:var(--good);--c-bg:#1f9d621c">${w}</span></div></div>`).join("")}</div>
+  </div>`;
+}
+
+/* ============================================================
+   IMPORT / TEAM / SETUP (admin)
+   ============================================================ */
+function viewImport() {
+  return `${pageHead("Import schools", "Bring in a school list from Excel, such as the December bulk list or Alvin's Karnataka 100. Imported schools start at New with no owner.")}
+  <div class="grid g2"><div class="card"><h2>${IC.download}1 · Download the template</h2><p class="muted" style="margin-top:0">One sheet with dropdowns for region, board, fee band, source, enabler and temperature. Yellow sample rows are always skipped.</p><button class="btn" id="tplBtn">${IC.download}Download template</button></div>
+  <div class="card"><h2>${IC.upload}2 · Upload the filled file</h2><p class="muted" style="margin-top:0">Up to 1,000 rows. Schools already in the pipeline (same name and district) are skipped.</p>
+   <div class="fields" style="grid-template-columns:1fr 1fr"><div><label>Campaign name for these schools</label><input id="impCamp" placeholder="e.g. Dec 2026 bulk"></div><div><label>File</label><input type="file" id="impFile" accept=".xlsx,.xls,.csv"></div></div></div></div>
+  <div id="impOut" style="margin-top:16px">${IMPORT ? importSummary() : ""}</div>`;
+}
+function viewTeam() {
+  return `${pageHead("Team", "Who can sign in and what they can do. Staff use their @edubrisk.com Google account; enablers can use any Google account once added here.")}
+  <div class="card" style="margin-bottom:16px"><h2>${IC.plus}Add or update a person</h2><div class="fields" style="grid-template-columns:2fr 1.5fr 1fr 1fr 1fr auto">
+   <div><label class="req">Google email</label><input id="tEmail" placeholder="name@edubrisk.com"></div><div><label class="req">Name</label><input id="tName"></div>
+   <div><label>Role</label><select id="tRole">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
+   <div><label>Enabler</label><select id="tEnab">${opts(S.lists.enablers, "", "—")}</select></div>
+   <div><label>Region</label><select id="tReg">${opts(S.lists.regions, "", "—")}</select></div>
+   <div style="align-self:end"><button class="btn primary" id="tSave">Save</button></div></div><div class="err" id="tErr"></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Person</th><th>Role</th><th>Region</th><th>Status</th><th></th></tr></thead><tbody>
+  ${S.team.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "")).map(t => `<tr style="cursor:default"><td><span class="ownr">${avatar(t.email)}<span><b>${esc(t.name)}</b><span class="s2">${esc(t.email)}</span></span></span></td><td>${ROLES[t.role] || esc(t.role)}${t.enabler ? `<span class="s2">${esc(t.enabler)}</span>` : ""}</td><td>${esc(t.region || "—")}</td><td>${t.active === false ? '<span class="pill" style="--c:#9a948a;--c-bg:#9a948a1c">Off</span>' : '<span class="pill" style="--c:#1f9d62;--c-bg:#1f9d621c">Active</span>'}</td>
+  <td class="right">${BOOTSTRAP_ADMINS.includes(t.email) ? '<span class="faint" style="font-size:12.5px">Setup admin</span>' : `<button class="btn small" data-tedit="${esc(t.email)}">Edit</button> <button class="btn small ghost" data-toggle="${esc(t.email)}">${t.active === false ? "Turn on" : "Turn off"}</button>`}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function viewSetup() {
+  const L = S.lists;
+  const box = (k, lab, help) => `<div class="card"><h2>${lab}<span class="n">${(L[k] || []).length}</span></h2><p class="muted" style="margin:-8px 0 10px;font-size:13px">${help}</p><textarea data-list="${k}" style="min-height:160px">${esc((L[k] || []).join("\n"))}</textarea></div>`;
+  return `${pageHead("Setup", "Dropdown lists, one item per line. Renaming an item does not change schools already saved with the old name.", `<button class="btn primary" id="lSave">${IC.check}Save lists</button>`)}
+  <div class="card" style="margin-bottom:16px;max-width:360px"><label>Target: schools to sign this year</label><input type="number" id="lTarget" value="${esc(L.target)}"></div>
+  <div class="grid g3">${box("regions", "Regions", "Filters and the region table")}${box("sources", "Lead sources", "Where a school came from")}${box("enablers", "Enablers", "Partners who handle schools; enabler logins belong to one")}
+  ${box("products", "Products", "As named in the brochure")}${box("activityTypes", "Activity types", "Email, call, visit, demo…")}${box("outcomes", "Activity outcomes", "Result of a call or mail")}
+  ${box("lostReasons", "Lost reasons", "Asked when a school is marked Lost")}${box("designations", "Contact designations", "Principal, director…")}${box("feeBands", "Fee bands", "Annual fee per student")}</div>`;
+}
+
+/* ============================================================
+   VIEW BINDINGS
+   ============================================================ */
+function bindView() {
+  const v = S.view;
+  if (v === "today") { const a = $("#allT"); if (a) a.onchange = () => { S.todayAll = a.checked; render(); }; }
+  if (v === "board") bindBoard();
+  if (v === "schools") { document.querySelectorAll("[data-info]").forEach(b => b.onclick = () => { S.f.info = S.f.info === b.dataset.info ? "" : b.dataset.info; S.page = 0; render(); });
+    bindFilters(S.f); const p = $("#pPrev"), n = $("#pNext"); if (p) p.onclick = () => { S.page--; render(); }; if (n) n.onclick = () => { S.page++; render(); }; const ex = $("#exportBtn"); if (ex) ex.onclick = () => exportSchools().catch(e => toast(e.message)); }
+  const add = $("#addSchool"); if (add) add.onclick = () => openSchool(null);
+  if (v === "import") {
+    $("#tplBtn").onclick = () => downloadTemplate().catch(e => toast(e.message));
+    $("#impFile").onchange = e => { if (e.target.files[0]) readImport(e.target.files[0]).catch(er => toast(er.message)); };
+    const g = $("#impGo"); if (g) g.onclick = async () => { g.disabled = true; try { await DB.addMany("schools", IMPORT.ok); toast(`${IMPORT.ok.length} schools imported`); IMPORT = null; render(); } catch (e) { toast("Import failed: " + (e.code || e.message)); g.disabled = false; } };
+    const bad = $("#impBad"); if (bad) bad.onclick = async () => { await loadScript(XLSX_URL); const wb = window.XLSX.utils.book_new(); window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(IMPORT.bad), "Rows not imported"); window.XLSX.writeFile(wb, "Rows not imported.xlsx"); };
+    const x = $("#impX"); if (x) x.onclick = () => { IMPORT = null; render(); };
+  }
+  if (v === "team") {
+    $("#tSave").onclick = async () => {
+      const email = $("#tEmail").value.trim().toLowerCase(), name = $("#tName").value.trim(), r = $("#tRole").value, en = $("#tEnab").value;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !name) { $("#tErr").textContent = "Email and name are needed."; return; }
+      if (r !== "enabler" && !email.endsWith(STAFF_DOMAIN)) { $("#tErr").textContent = "Only enablers can use a non-EduBrisk email."; return; }
+      if (r === "enabler" && !en) { $("#tErr").textContent = "Choose which enabler this person belongs to."; return; }
+      try { await DB.setTeam(email, {name, role:r, enabler:r === "enabler" ? en : "", region:$("#tReg").value, active:true}); toast("Saved"); } catch (e) { $("#tErr").textContent = "Not saved: " + (e.code || e.message); }
+    };
+    document.querySelectorAll("[data-tedit]").forEach(b => b.onclick = () => { const t = S.team.find(x => x.email === b.dataset.tedit); $("#tEmail").value = t.email; $("#tName").value = t.name; $("#tRole").value = t.role; $("#tEnab").value = t.enabler || ""; $("#tReg").value = t.region || ""; window.scrollTo(0, 0); });
+    document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => { const t = S.team.find(x => x.email === b.dataset.toggle); DB.setTeam(t.email, {active:t.active === false}); });
+  }
+  if (v === "setup") $("#lSave").onclick = async () => {
+    const l = {...S.lists, target:Number($("#lTarget").value) || 100};
+    document.querySelectorAll("[data-list]").forEach(t => l[t.dataset.list] = t.value.split("\n").map(x => x.trim()).filter(Boolean));
+    try { await DB.saveLists(l); toast("Lists saved"); } catch (e) { toast("Not saved: " + (e.code || e.message)); }
+  };
+}
+
+/* ============================================================
+   IMPORT / EXPORT
+   ============================================================ */
+const IMPORT_COLS = [
+  ["School name*", "name"], ["State*", "state"], ["District / city*", "district"], ["Region", "region"], ["Board", "board"], ["Group or trust", "group"],
+  ["Website", "website"], ["Year established", "yearEst"], ["Highest grade", "highestGrade"], ["Students (approx.)", "students"], ["Annual fee band", "feeBand"],
+  ["Smart boards / Wi-Fi (Yes/No)", "fitInfra"], ["Current LMS / ERP", "lms"], ["Lead source*", "source"], ["Campaign / referred by", "sourceDetail"], ["Enabler", "enabler"],
+  ["Temperature", "temperature"], ["Owner email", "ownerId"], ["Products of interest (; separated)", "products"],
+  ["Contact name", "c_name"], ["Contact designation", "c_designation"], ["Contact email", "c_email"], ["Contact phone", "c_phone"], ["Notes", "notes"]
+];
+let IMPORT = null;
+const loadScript = src => new Promise((ok, no) => { if ([...document.scripts].some(s => s.src === src)) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Could not load " + src)); document.head.appendChild(s); });
+const XLSX_URL = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+const EXCELJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";
+async function downloadTemplate() {
+  await loadScript(EXCELJS_URL);
+  const wb = new window.ExcelJS.Workbook(); const ws = wb.addWorksheet("Schools"); const ls = wb.addWorksheet("Lists"); ls.state = "veryHidden";
+  ws.columns = IMPORT_COLS.map(([h]) => ({header:h, width:Math.max(14, h.length + 2)}));
+  const hr = ws.getRow(1); hr.font = {bold:true, color:{argb:"FFFFFFFF"}}; hr.fill = {type:"pattern", pattern:"solid", fgColor:{argb:"FF1F6F61"}};
+  const lists = {region:S.lists.regions, board:S.lists.boards, feeBand:S.lists.feeBands, source:S.lists.sources, enabler:S.lists.enablers, temperature:["Hot", "Warm", "Cold"], fitInfra:["Yes", "No"], highestGrade:["8", "10", "12"], c_designation:S.lists.designations};
+  let li = 1;
+  for (const [key, arr] of Object.entries(lists)) {
+    arr.forEach((v, i) => ls.getCell(i + 1, li).value = v);
+    const col = IMPORT_COLS.findIndex(c => c[1] === key) + 1; const L = ls.getColumn(li).letter;
+    for (let r = 2; r <= 1001; r++) ws.getCell(r, col).dataValidation = {type:"list", allowBlank:true, formulae:[`Lists!$${L}$1:$${L}$${arr.length}`]};
+    li++;
+  }
+  const samples = [
+    ["ABC (sample row) Greenfield Public School", "Kerala", "Ernakulam", "Kerala", "CBSE", "Greenfield Trust", "https://example.com", 1995, "12", 1800, "₹60k–1L", "Yes", "", "Campaign", "Dec 2026 bulk", "", "", "", "EduBrisk Platform; IASPIRE Series", "Dr A Nair", "Principal", "principal@example.com", "", "Sample row – always skipped"],
+    ["ABC (sample row) Garden City Academy", "Karnataka", "Bengaluru", "Bangalore–Hosur", "CBSE", "", "", "", "12", 2400, "Above ₹1L", "Yes", "", "Referral", "Referred by a principal", "", "Warm", "", "", "", "", "", "", "Sample row – always skipped"]
+  ];
+  samples.forEach((r, i) => { const row = ws.getRow(i + 2); r.forEach((v, j) => row.getCell(j + 1).value = v); row.fill = {type:"pattern", pattern:"solid", fgColor:{argb:"FFFFF3C4"}}; });
+  ws.views = [{state:"frozen", ySplit:1}];
+  const buf = await wb.xlsx.writeBuffer(); const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download = "EduBrisk Sales - import template.xlsx"; a.click();
+}
+async function readImport(file) {
+  await loadScript(XLSX_URL);
+  const wb = window.XLSX.read(await file.arrayBuffer());
+  const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {defval:""});
+  const camp = $("#impCamp").value.trim();
+  const keyOf = h => { const c = IMPORT_COLS.find(([lab]) => norm(lab) === norm(h) || norm(lab.replace("*", "")) === norm(h)); return c ? c[1] : null; };
+  const seen = new Set(S.schools.map(s => norm(s.name) + "|" + norm(s.district)));
+  const ok = [], bad = []; let samples = 0;
+  rows.slice(0, 1000).forEach((r, i) => {
+    const d = {}; for (const [h, v] of Object.entries(r)) { const k = keyOf(h); if (k) d[k] = String(v).trim(); }
+    if (/\(sample row\)/i.test(d.name || "")) { samples++; return; }
+    if (!Object.values(d).some(Boolean)) return;
+    const probs = [];
+    if (!d.name) probs.push("school name missing"); if (!d.state) probs.push("state missing"); if (!d.district) probs.push("district missing");
+    const src = d.source || (camp ? "Campaign" : ""); if (!src) probs.push("lead source missing");
+    else if (!S.lists.sources.includes(src)) probs.push(`lead source "${src}" is not in the list`);
+    if (d.enabler && !S.lists.enablers.includes(d.enabler)) probs.push(`enabler "${d.enabler}" is not in the list`);
+    if (d.ownerId && !S.team.some(t => t.email === d.ownerId.toLowerCase())) probs.push("owner email is not on the team list");
+    const k = norm(d.name) + "|" + norm(d.district); if (d.name && seen.has(k)) probs.push("already in the pipeline or repeated in this file");
+    if (probs.length) { bad.push({...r, Problem:probs.join("; ")}); return; }
+    seen.add(k);
+    const sc = {...blankSchool(), name:d.name, state:d.state, district:d.district, region:d.region || "", board:d.board || "CBSE", group:d.group || "", website:d.website || "", yearEst:d.yearEst || "", highestGrade:d.highestGrade || "", students:d.students || "", feeBand:d.feeBand || "", lms:d.lms || "",
+      fitInfra:/^y/i.test(d.fitInfra || ""), fitFees:/60k–1L|Above/.test(d.feeBand || ""), source:src, sourceDetail:d.sourceDetail || camp, enabler:d.enabler || "", temperature:d.temperature || "", ownerId:(d.ownerId || "").toLowerCase(),
+      products:(d.products || "").split(/[;,]/).map(x => x.trim()).filter(x => S.lists.products.includes(x)), notes:d.notes || "", stage:"New",
+      contacts:d.c_name || d.c_email || d.c_phone ? [{name:d.c_name || "", designation:d.c_designation || "", email:d.c_email || "", phone:d.c_phone || "", main:true}] : [],
+      createdBy:S.me.email, createdAt:today(), updatedAt:today(), stageAt:today()};
+    ok.push(sc);
+  });
+  IMPORT = {file:file.name, ok, bad, samples, total:rows.length}; render();
+}
+function importSummary() {
+  const I = IMPORT;
+  return `<div class="card"><h2>${esc(I.file)}</h2>
+  <p>${I.ok.length} ready to import${I.samples ? ` · ${I.samples} sample row${I.samples > 1 ? "s" : ""} skipped` : ""}${I.bad.length ? ` · <span class="overdue">${I.bad.length} rows not imported</span>` : ""}</p>
+  ${I.ok.length ? `<div class="tablewrap" style="max-height:260px;margin-bottom:10px"><table><thead><tr><th>School</th><th>District</th><th>Region</th><th>Source</th><th>Campaign</th></tr></thead><tbody>${I.ok.slice(0, 50).map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.district)}</td><td>${esc(s.region)}</td><td>${esc(s.source)}</td><td>${esc(s.sourceDetail)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${I.ok.length ? `<button class="btn primary" id="impGo">Import ${I.ok.length} schools</button>` : ""}${I.bad.length ? `<button class="btn" id="impBad">Download rows not imported</button>` : ""}<button class="btn" id="impX">Clear</button></div></div>`;
+}
+async function exportSchools() {
+  await loadScript(XLSX_URL);
+  const arr = applyF(visible(), S.f);
+  const rows = arr.map(s => ({"School":s.name, "State":s.state, "District":s.district, "Region":s.region, "Board":s.board, "Group or trust":s.group, "Website":s.website, "Students":s.students, "Fee band":s.feeBand,
+    "Stage":s.stage, "Workbook label":OLD_LABEL[s.stage], "Temperature":s.temperature, "Owner":nameOf(s.ownerId), "Lead source":s.source, "Campaign / referred by":s.sourceDetail, "Enabler":s.enabler,
+    "Products":(s.products || []).join("; "), "Value (₹/yr)":s.proposalValue, "Next action":s.nextAction, "Next date":s.nextDate, "Re-engage on":s.reengageDate, "Lost reason":s.lostReason, "Fit (0-3)":fitScore(s),
+    "Main contact":(s.contacts || []).find(c => c.main)?.name || "", "Contact email":(s.contacts || []).find(c => c.main)?.email || "", "Contact phone":(s.contacts || []).find(c => c.main)?.phone || "", "Missing details":gaps(s).join("; "), "Notes":s.notes}));
+  const ids = new Set(arr.map(s => s.id));
+  const acts = S.acts.filter(a => ids.has(a.schoolId)).map(a => ({"School":(S.schools.find(s => s.id === a.schoolId) || {}).name, "Date":a.date, "Type":a.type, "By":nameOf(a.by), "Outcome":a.outcome, "Notes":a.notes}));
+  const wb = window.XLSX.utils.book_new();
+  window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(rows), "Schools");
+  window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(acts), "Activities");
+  window.XLSX.writeFile(wb, `EduBrisk Sales export ${today()}.xlsx`);
+}
+
+
+/* ---------- go ---------- */
+(PREVIEW ? initPreview() : initFirebase()).catch(e => { $("#boot").classList.remove("hide"); $("#boot").innerHTML = `<div class="card"><h2>Could not start</h2><p>${esc(e.message)}</p></div>`; });
+</script>
+</body>
+</html>
