@@ -290,6 +290,95 @@ td .s2{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
 @media (max-width:900px){.dbody{grid-template-columns:1fr;padding:16px}.dhead{padding:16px}.fields{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.dfoot{padding:12px 16px}}
 </style>
 
+<style>
+/* ---------- sign-in ---------- */
+.auth{position:fixed;inset:0;display:grid;grid-template-columns:1.05fr 1fr;background:var(--bg);z-index:50;text-align:left}
+.auth .stage{position:relative;overflow:hidden;background:var(--side);color:var(--sideText);padding:46px 52px;display:flex;flex-direction:column}
+.auth .stage::before{content:"";position:absolute;width:620px;height:620px;right:-230px;top:-190px;border-radius:50%;background:radial-gradient(circle,#e8553a55,transparent 68%)}
+.auth .stage::after{content:"";position:absolute;width:460px;height:460px;left:-180px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,#f08a4b33,transparent 70%)}
+.auth .stage>*{position:relative;z-index:1}
+.auth .lg{display:flex;align-items:center;gap:12px}
+.auth .lg .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#f08a4b,#c8371e);display:grid;place-items:center;box-shadow:0 8px 22px rgba(200,55,30,.4)}
+.auth .lg .mark svg{width:21px;height:21px;color:#fff}
+.auth .lg b{font-size:18px;font-weight:800;letter-spacing:-.01em;display:block;line-height:1.1}
+.auth .lg span{font-size:12px;color:var(--sideMuted)}
+.auth .pitch{margin:auto 0}
+.auth h1{font-size:46px;line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:0 0 14px;max-width:13ch}
+.auth h1 em{font-style:normal;background:linear-gradient(100deg,#f8b27c,#e8553a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth .pitch p{margin:0;color:var(--sideMuted);font-size:16.5px;line-height:1.55;max-width:42ch}
+.auth .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:34px}
+.auth .flow i{font-style:normal;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1c;color:#efe8de;white-space:nowrap}
+.auth .flow i.win{background:#1f9d6226;border-color:#1f9d6255;color:#8fe0b7}
+.auth .flow svg{width:13px;height:13px;color:#ffffff4d;flex:none}
+.auth .stats{display:flex;gap:34px;margin-top:40px;padding-top:24px;border-top:1px solid #ffffff1a}
+.auth .stats div b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.auth .stats div span{font-size:12.5px;color:var(--sideMuted)}
+.auth .panel{display:grid;place-items:center;padding:40px 32px;overflow:auto}
+.auth .box{width:100%;max-width:382px}
+.auth .box h2{font-size:28px;font-weight:800;letter-spacing:-.025em;margin:0 0 7px}
+.auth .box .sub{color:var(--muted);font-size:15px;margin:0 0 28px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s,transform .15s}
+.gbtn:hover{border-color:var(--text);box-shadow:var(--shadowHi);transform:translateY(-1px)}
+.gbtn:active{transform:none}
+.gbtn svg{width:19px;height:19px;flex:none}
+.auth .rule{display:flex;align-items:center;gap:12px;margin:26px 0;color:var(--faint);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.auth .rule::before,.auth .rule::after{content:"";height:1px;background:var(--line);flex:1}
+.auth .who2{display:flex;gap:11px;align-items:flex-start;padding:12px 0}
+.auth .who2 .ik{width:30px;height:30px;border-radius:9px;background:var(--accentSoft);color:var(--accent);display:grid;place-items:center;flex:none}
+.auth .who2 .ik svg{width:16px;height:16px}
+.auth .who2 b{display:block;font-size:14px;font-weight:600}
+.auth .who2 span{font-size:13px;color:var(--muted);line-height:1.45}
+.auth .fine{color:var(--faint);font-size:12.5px;line-height:1.5;margin:26px 0 0;border-top:1px solid var(--line);padding-top:18px}
+:root[data-theme=dark] .auth .stage{background:linear-gradient(155deg,#2e1e17,#1b1613);border-right:1px solid #3a2a22}
+:root[data-theme=dark] .auth .gbtn{background:var(--panel2)}
+.auth .stage{isolation:isolate}
+.auth .grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(#ffffff0f 1px,transparent 1px),linear-gradient(90deg,#ffffff0f 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse 85% 75% at 30% 40%,#000 25%,transparent 75%)}
+.auth .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+.auth .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(102deg,var(--side) 20%,color-mix(in srgb,var(--side) 72%,transparent) 44%,transparent 76%)}
+:root[data-theme=dark] .auth .scrim{background:linear-gradient(102deg,#241811 20%,#241811b8 44%,transparent 76%)}
+.auth .stage>.lg,.auth .stage>.pitch{z-index:2}
+.auth .mock{position:absolute;right:-118px;bottom:-34px;width:612px;z-index:0;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;transform:perspective(1500px) rotateX(9deg) rotateY(-15deg) rotateZ(3deg);transform-origin:bottom right;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(to right,#000 58%,transparent 99%);mask-image:linear-gradient(to right,#000 58%,transparent 99%)}
+.auth .mcol{background:#ffffff09;border:1px solid #ffffff14;border-radius:15px;padding:11px}
+.auth .mh{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#efe8de;padding:1px 2px 10px}
+.auth .mh i{width:7px;height:7px;border-radius:50%;flex:none}
+.auth .mh b{margin-left:auto;font-weight:700;color:#ffffff6b;font-size:11px}
+.auth .mcard{background:#ffffff14;border:1px solid #ffffff1c;border-radius:10px;padding:9px 10px;margin-bottom:9px;animation:mrise .7s both}
+.auth .mcard:last-child{margin-bottom:0}
+.auth .mcard .n{font-size:11.5px;font-weight:700;color:#f6f0e8;line-height:1.25;letter-spacing:-.01em}
+.auth .mcard .r{display:flex;align-items:center;gap:6px;margin-top:8px}
+.auth .mcard .r i{height:5px;border-radius:5px;background:#ffffff2b;flex:1}
+.auth .mcard .r u{width:15px;height:15px;border-radius:50%;flex:none;text-decoration:none}
+.auth .mcard.hot{border-color:#e8553a4d;box-shadow:0 0 0 1px #e8553a1f}
+@keyframes mrise{from{opacity:0;transform:translateY(12px)}}
+.auth .fly{position:absolute;left:34%;top:30%;width:168px;z-index:1;animation:fly 9s cubic-bezier(.65,0,.35,1) 1.6s infinite}
+.auth .fly .mcard{margin:0;background:#2c211c;border-color:#e8553a66;box-shadow:0 14px 30px rgba(0,0,0,.5);animation:none}
+@keyframes fly{
+ 0%,6%{transform:translate(0,0) scale(1);opacity:0}
+ 12%{opacity:1}
+ 46%{transform:translate(118px,46px) scale(1.02);opacity:1}
+ 78%{transform:translate(236px,92px) scale(1);opacity:1}
+ 90%,100%{transform:translate(236px,92px) scale(.96);opacity:0}
+}
+.auth .proof{display:block;margin-top:30px;padding-top:20px;border-top:1px solid #ffffff1a;color:var(--sideMuted);font-size:13.5px;line-height:1.6;max-width:46ch}
+.auth .proof .lv{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#8fe0b7;white-space:nowrap;margin-right:7px;vertical-align:baseline}
+.auth .proof .lv s{width:7px;height:7px;border-radius:50%;background:#1f9d62;text-decoration:none;box-shadow:0 0 0 0 #1f9d6299;animation:pulse 2.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #1f9d6200}100%{box-shadow:0 0 0 0 #1f9d6200}}
+@media (max-width:1180px){.auth .mock,.auth .fly{display:none}.auth .scrim{display:none}}
+.auth .tgl{position:absolute;top:22px;right:24px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.auth .tgl:hover{color:var(--text)}
+.auth .tgl svg{width:17px;height:17px}
+@media (max-width:980px){
+ .auth{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}
+ .auth .stage{padding:26px 24px 30px}
+ .auth h1{font-size:31px;margin-bottom:10px}
+ .auth .pitch{margin:22px 0 0}
+ .auth .pitch p{font-size:14.5px}
+ .auth .stats,.auth .flow,.auth .proof{display:none}
+ .auth .panel{padding:30px 24px 48px;place-items:start center}
+ .auth .stage{border-right:0!important;border-bottom:1px solid #ffffff1a}
+}
+</style>
+
 <script type="module">
 /* ============================================================
    EduBrisk Sales – single-file app (GitHub Pages + Firebase)
@@ -546,14 +635,57 @@ const pageHead = (title, sub, actions = "") => `<div class="ph"><div class="t"><
 /* ============================================================
    SHELL
    ============================================================ */
-function showSignIn() {
+const G_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.27c0-.82-.07-1.6-.21-2.36H12v4.47h6.17a5.28 5.28 0 0 1-2.29 3.46v2.88h3.7C21.74 18.72 23 15.76 23 12.27z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1.03 7.58-2.78l-3.7-2.88c-1.03.69-2.35 1.1-3.88 1.1-2.98 0-5.5-2.01-6.4-4.72H1.76v2.97A11.49 11.49 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.22a6.9 6.9 0 0 1 0-4.42V6.83H1.76a11.5 11.5 0 0 0 0 10.36l3.84-2.97z"/><path fill="#EA4335" d="M12 5.07c1.68 0 3.19.58 4.38 1.72l3.28-3.28C17.7 1.63 15.1.5 12 .5 7.52.5 3.64 3.08 1.76 6.83L5.6 9.8c.9-2.71 3.42-4.73 6.4-4.73z"/></svg>`;
+const arrowIc = svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
+
+const MOCK = [
+  ["Replied", "#3b6fd8", 9, [["Silver Oak International", "#3b6fd8"], ["Riverside Vidyalaya", "#1f9d62"], ["Bayside Matric &amp; CBSE", "#7a4fd0"], ["Malabar Heritage School", "#2a9bb8"]]],
+  ["Demo done", "#7a4fd0", 6, [["Greenfield Public School", "#c8371e", 1], ["Sunrise English School", "#d98a1c"], ["Palm Grove Public School", "#2a9bb8"]]],
+  ["Proposal sent", "#c0458e", 4, [["Garden City Academy", "#c8371e", 1], ["Lakeview Central School", "#3b6fd8"], ["Capital Heights School", "#d98a1c"]]]
+];
+const MOCK_COLS = MOCK.map(([nm, col, ct, cards], ci) => `<div class="mcol"><div class="mh"><i style="background:${col}"></i>${nm}<b>${ct}</b></div>${cards.map(([n, av, hot], i) => `<div class="mcard ${hot ? "hot" : ""}" style="animation-delay:${.25 + ci * .12 + i * .09}s"><div class="n">${n}</div><div class="r"><u style="background:${av}"></u><i></i></div></div>`).join("")}</div>`).join("");
+
+function authFrame(inner) {
   $("#shell").classList.add("hide"); $("#boot").classList.remove("hide");
-  $("#boot").innerHTML = `<div class="card" style="max-width:440px;padding:34px"><div class="brand" style="justify-content:center;padding:0 0 14px"><div class="mark">${IC.chart}</div><div style="text-align:left"><b style="color:var(--text)">Sales</b><span>EduBrisk Suite</span></div></div><p class="muted">Track every prospect school from first mail to signed deal.</p><button class="btn primary" id="gIn" style="width:100%;justify-content:center;margin-top:10px">Sign in with Google</button><p class="faint" style="font-size:13px;margin-top:14px">EduBrisk accounts, and enablers added to the team list.</p></div>`;
+  $("#boot").innerHTML = `<div class="auth">
+   <div class="stage">
+    <div class="lg"><div class="mark">${IC.chart}</div><div><b>Sales</b><span>EduBrisk Suite</span></div></div>
+    <div class="pitch">
+     <h1>Every school, from <em>first mail</em> to signed deal.</h1>
+     <p>One shared pipeline for the team &mdash; follow-ups that never slip, demos logged as they happen, and a dashboard that shows exactly where the year stands.</p>
+     <div class="flow"><i>New</i>${arrowIc}<i>Replied</i>${arrowIc}<i>Demo done</i>${arrowIc}<i>Proposal</i>${arrowIc}<i>Negotiating</i>${arrowIc}<i class="win">Won</i></div>
+     <div class="proof"><span class="lv"><s></s>In use daily</span><span>by the sales team across Kerala, Chennai, Bangalore&ndash;Hosur, Delhi NCR and the GCC.</span></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+     ${MOCK_COLS}
+     <div class="fly"><div class="mcard hot"><div class="n">Hillcrest Senior Secondary</div><div class="r"><u style="background:#d98a1c"></u><i></i></div></div></div>
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+   </div>
+   <div class="panel">
+    <button class="tgl" id="authTheme" title="Light or dark" aria-label="Light or dark">${svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')}</button>
+    <div class="box">${inner}</div>
+   </div>
+  </div>`;
+  const tg = $("#authTheme");
+  if (tg) tg.onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; lsSet("eb-sales-theme", t); };
+}
+
+function showSignIn() {
+  authFrame(`<h2>Welcome back</h2><p class="sub">Sign in to open your pipeline.</p>
+   <button class="gbtn" id="gIn">${G_LOGO}Continue with Google</button>
+   <div class="rule">Who can sign in</div>
+   <div class="who2"><span class="ik">${IC.school}</span><span><b>EduBrisk team</b><span>Use your @edubrisk.com Google account.</span></span></div>
+   <div class="who2"><span class="ik">${IC.people}</span><span><b>Enablers &amp; partners</b><span>Any Google account, once an admin has added you to the team list.</span></span></div>
+   <p class="fine">New here? Ask Alvin or Arwa to add you before your first sign-in.</p>`);
   $("#gIn").onclick = () => { const {A, auth} = DB.fb; const p = new A.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); A.signInWithPopup(auth, p).catch(e => toast(e.message)); };
 }
 function showNoAccess(email, msg) {
-  $("#shell").classList.add("hide"); $("#boot").classList.remove("hide");
-  $("#boot").innerHTML = `<div class="card" style="max-width:460px;padding:30px"><h2 style="justify-content:center">No access</h2><p class="muted">${esc(email)}</p><p>${esc(msg)}</p><button class="btn" onclick="window.__out()">Sign out</button></div>`;
+  authFrame(`<h2>No access yet</h2><p class="sub">${esc(email)}</p>
+   <div class="who2"><span class="ik">${IC.info}</span><span><span>${esc(msg)}</span></span></div>
+   <button class="btn" style="width:100%;justify-content:center;margin-top:18px" onclick="window.__out()">Sign out and try another account</button>
+   <p class="fine">Admins can add you from the Team page in seconds.</p>`);
 }
 window.__out = () => DB.signOut();
 
